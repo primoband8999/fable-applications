@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FABLE RISE MC | Applications</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ padding:30px 18px;
+ background:radial-gradient(ellipse at top,#392052,#100b19 65%,#08060e);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.container{max-width:1100px;margin:auto}
+header{text-align:center;padding:55px 5px}
+.logo{
+ font-size:clamp(45px,9vw,100px);
+ font-weight:1000;
+ font-style:italic;
+ transform:skewX(-10deg);
+ color:#ead5ff;
+ text-shadow:0 0 8px white,0 0 20px #c58cff,
+ 0 0 45px #a64cff,0 0 80px #8d45d6;
+}
+.subtitle{
+ color:#cba8ed;
+ letter-spacing:5px;
+ margin-top:18px;
+}
+.line{
+ height:2px;
+ background:linear-gradient(90deg,transparent,#bd79ff,transparent);
+ margin-bottom:35px;
+}
+h2.section{
+ text-align:center;
+ letter-spacing:3px;
+ color:#e5caff;
+ margin-bottom:30px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:22px;
+}
+.card{
+ background:linear-gradient(145deg,#251936,#120d1d);
+ border:1px solid #8952b9;
+ border-radius:18px;
+ padding:27px;
+ box-shadow:0 10px 35px #0008;
+ transition:.25s;
+}
+.card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 10px 35px #a34ee955;
+}
+.card h3{font-size:23px;margin-top:0}
+.status{
+ display:inline-block;
+ padding:8px 15px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+.OPEN{background:#123d2b;color:#54f3a1}
+.CLOSED{background:#481c2b;color:#ff758c}
+.apply{
+ width:100%;
+ padding:13px;
+ margin-top:24px;
+ border:0;
+ border-radius:9px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(90deg,#873dc2,#c17bfa);
+ cursor:pointer;
+}
+.apply:disabled{background:#49404f;color:#aaa;cursor:not-allowed}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000d;
+ z-index:10;
+ overflow-y:auto;
+ padding:20px;
+}
+.modal.show{display:block}
+.form-box{
+ max-width:650px;
+ margin:25px auto;
+ padding:28px;
+ background:#1b1327;
+ border:1px solid #b36ae8;
+ border-radius:17px;
+}
+.form-box h2{color:#d8b2ff}
+.question{margin:22px 0}
+.question label{
+ display:block;
+ margin-bottom:10px;
+ line-height:1.5;
+ font-weight:bold;
+}
+.question textarea,.question input{
+ width:100%;
+ padding:13px;
+ border:1px solid #63427e;
+ border-radius:8px;
+ background:#0e0916;
+ color:white;
+ font-size:15px;
+ resize:vertical;
+}
+.question textarea:focus,.question input:focus{outline:1px solid #c58cff}
+.buttons{display:flex;gap:10px;margin-top:25px}
+.buttons button{
+ flex:1;padding:13px;border:0;border-radius:8px;
+ font-weight:bold;cursor:pointer;
+}
+.submit{background:#a956e8;color:white}
+.cancel{background:#40334d;color:white}
+.message{display:none;color:#79f3b2;margin-top:18px}
+footer{text-align:center;color:#8f7b9e;margin-top:55px;font-size:12px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">FABLE RISE MC</div>
+ <div class="subtitle">APPLICATIONS PORTAL</div>
+</header>
+
+<div class="line"></div>
+<h2 class="section">CHOOSE YOUR APPLICATION</h2>
+
+<div class="cards" id="cards"></div>
+
+<footer>FABLE RISE MC © ALL RIGHTS RESERVED</footer>
+</div>
+
+<div class="modal" id="modal">
+ <div class="form-box">
+  <h2 id="formTitle"></h2>
+  <form id="applicationForm">
+   <div id="questions"></div>
+   <div class="buttons">
+    <button class="submit" type="submit">SUBMIT APPLICATION</button>
+    <button class="cancel" type="button" onclick="closeForm()">CANCEL</button>
+   </div>
+   <p class="message" id="message">Demo: Application saved in this browser.</p>
+  </form>
+ </div>
+</div>
+
+<script>
+
+// CHANGE APPLICATION STATUS HERE
+// Use OPEN or CLOSED
+
+const applications = [
+ {
+  name:"Staff Application",
+  status:"OPEN",
+  questions:[
+   "Whats ur ign (in Game name ) ? ما هو اسمك في اللعبه ؟",
+   "Whats ur age ? ما عمرك",
+   "Can u record ? هل تقدر تسجل مقاطع فيديو ؟",
+   "Do u have mic ? عندك مايك ؟",
+   "Whats ur experience? ما هي خبراتك ؟",
+   "Why u chose our server? لماذا اخترت سيرفرنا ؟",
+   "Do u want to add something more ? هل تبي تضيف شي تاني ؟"
+  ]
+ },
+ {
+  name:"Media Application",
+  status:"CLOSED",
+  questions:[
+   "whats your in game name ?",
+   "whats your discord name ?",
+   "send video link here"
+  ]
+ },
+ {
+  name:"Builder / Developer Application",
+  status:"OPEN",
+  questions:[
+   "What is your Discord username?",
+   "What is your Minecraft username?",
+   "Send us your Play.Hosting account username.",
+   "If you and the development team were asked to create a completely new season for Fable Rise MC, what plugins would you use, and what would be the first thing you start working on?",
+   "Can you develop a complete plugin by yourself? Explain your latest project and the biggest challenges you faced.",
+   "If the server experiences severe lag, how would you identify and solve the problem?",
+   "Do you have knowledge of programming languages? (Optional)"
+  ],
+  optional:[6]
+ }
+];
+
+const cards=document.getElementById("cards");
+const modal=document.getElementById("modal");
+const form=document.getElementById("applicationForm");
+let selected=null;
+
+function renderCards(){
+ cards.innerHTML="";
+ applications.forEach((app,index)=>{
+  const open=app.status==="OPEN";
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=app.name;
+
+  const status=document.createElement("span");
+  status.className="status "+app.status;
+  status.textContent=app.status;
+
+  const btn=document.createElement("button");
+  btn.className="apply";
+  btn.textContent=open?"APPLY NOW":"APPLICATION CLOSED";
+  btn.disabled=!open;
+  btn.onclick=()=>openForm(index);
+
+  card.append(title,status,btn);
+  cards.appendChild(card);
+ });
+}
+
+function openForm(index){
+ selected=applications[index];
+ document.getElementById("formTitle").textContent=selected.name;
+ const area=document.getElementById("questions");
+ area.innerHTML="";
+
+ selected.questions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="question";
+
+  const label=document.createElement("label");
+  label.textContent=q;
+
+  const input=document.createElement("textarea");
+  input.name="question_"+i;
+  input.rows=3;
+
+  const optional=selected.optional?.includes(i);
+  input.required=!optional;
+
+  if(optional) input.placeholder="Optional";
+
+  div.append(label,input);
+  area.appendChild(div);
+ });
+
+ document.getElementById("message").style.display="none";
+ modal.classList.add("show");
+}
+
+function closeForm(){
+ modal.classList.remove("show");
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const answers={};
+ selected.questions.forEach((q,i)=>{
+  answers[q]=form.elements["question_"+i].value;
+ });
+
+ const entry={
+  application:selected.name,
+  answers:answers,
+  date:new Date().toISOString()
+ };
+
+ const old=JSON.parse(localStorage.getItem("fable_applications")||"[]");
+ old.push(entry);
+ localStorage.setItem("fable_applications",JSON.stringify(old));
+
+ document.getElementById("message").style.display="block";
+ form.reset();
+});
+
+renderCards();
+
+</script>
+</body>
+</html>
