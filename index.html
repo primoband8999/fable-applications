@@ -6,608 +6,662 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FABLE RISE MC | Applications</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
 :root{
- --bg:#09070e;
- --panel:#17121f;
- --panel2:#21172d;
- --purple:#a855e8;
- --light:#d7aaff;
- --muted:#a99caf;
- --border:#382747;
+  --bg:#09090c;
+  --panel:#111116;
+  --panel2:#17171e;
+  --border:#25252e;
+  --red:#ed343e;
+  --red2:#a91f2b;
+  --text:#f5f5f7;
+  --muted:#858590;
 }
+*{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
 }
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
 .sidebar{
- position:fixed;left:0;top:0;bottom:0;width:245px;
- background:#100b17;border-right:1px solid var(--border);
- padding:28px 18px;z-index:5;
+  width:245px;
+  background:#0d0d12;
+  border-right:1px solid var(--border);
+  padding:27px 17px;
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
 }
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:55px}
-.brand-icon{
- width:43px;height:43px;border-radius:12px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#873dc2,#c17bfa);
- font-size:20px;font-weight:900;
- box-shadow:0 0 22px #a855e855;
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 9px 35px;
 }
-.brand h2{font-size:19px;margin:0}
-.brand small{display:block;color:var(--muted);margin-top:5px}
-.nav-title{
- color:#776a83;font-size:11px;letter-spacing:2px;
- margin:25px 10px 12px;
+.logo-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(140deg,#fa424c,#9b1722);
+  font-weight:900;font-size:19px;
+  box-shadow:0 5px 25px #ed343e35;
 }
-.nav-link{
- display:block;text-decoration:none;color:#b9adc4;
- padding:14px 13px;border-radius:11px;margin:7px 0;
- cursor:pointer;font-weight:bold;
+.logo-name{font-size:15px;font-weight:900;letter-spacing:1px}
+.logo-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.nav-label{
+  color:#666671;font-size:10px;font-weight:800;
+  letter-spacing:1.5px;padding:0 12px;margin:13px 0 10px;
 }
-.nav-link.active,.nav-link:hover{
- background:#39204c;color:#e7caff;
+.nav-btn{
+  width:100%;border:0;background:transparent;color:#92929e;
+  padding:13px 12px;border-radius:9px;text-align:left;
+  display:flex;align-items:center;gap:13px;
+  font-size:13px;font-weight:600;margin:3px 0;
+  transition:.2s;
 }
-.sidebar-bottom{
- position:absolute;bottom:25px;left:20px;right:20px;
- color:#786b82;font-size:12px;line-height:1.7;
+.nav-btn:hover,.nav-btn.active{
+  background:#ed343e16;color:white;
 }
-.main{
- margin-left:245px;padding:35px 4.5%;
- max-width:1600px;
+.nav-btn.active{box-shadow:inset 3px 0 var(--red)}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto}
+.server-status{
+  background:#15151b;border:1px solid var(--border);
+  padding:14px;border-radius:11px;margin-bottom:17px;
 }
+.status-line{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:#39d98a;box-shadow:0 0 9px #39d98a}
+.server-small{font-size:10px;color:var(--muted);margin:8px 0 0 15px}
+.profile{
+  border-top:1px solid var(--border);padding:18px 7px 0;
+  display:flex;align-items:center;gap:10px;
+}
+.avatar{
+  width:35px;height:35px;border-radius:10px;
+  background:linear-gradient(135deg,#5c2029,#ed343e);
+  display:grid;place-items:center;font-weight:900;
+}
+.profile-name{font-size:12px;font-weight:700}
+.profile-role{font-size:10px;color:var(--muted);margin-top:4px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 4.2% 60px}
 .topbar{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:30px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:30px;
 }
-.topbar small{color:var(--muted);letter-spacing:1px}
-.server-pill{
- padding:10px 15px;border:1px solid var(--border);
- border-radius:30px;color:#d8b6f2;font-size:12px;
- background:#181020;
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb b{color:white}
+.top-right{display:flex;align-items:center;gap:12px}
+.online{
+  border:1px solid #24583f;background:#10251a;color:#52db91;
+  padding:8px 12px;border-radius:20px;font-size:10px;font-weight:700;
 }
+.top-avatar{
+  width:34px;height:34px;border-radius:50%;background:#292930;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+}
+.page{display:none;animation:show .25s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.eyebrow{
+  color:var(--red);font-size:10px;font-weight:900;
+  letter-spacing:2.5px;margin-bottom:12px;
+}
+h1{font-size:clamp(27px,4vw,39px);margin:0;font-weight:900;letter-spacing:-1.5px}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.8;margin-top:11px}
 .hero{
- padding:42px;border:1px solid #54376d;
- border-radius:22px;
- background:
- radial-gradient(ellipse at 90% 10%,#7139a044,transparent 50%),
- linear-gradient(120deg,#281638,#17101f 70%);
- box-shadow:0 15px 45px #0005;
+  min-height:235px;border:1px solid #4a2028;border-radius:17px;
+  padding:34px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(ellipse at 90% 20%,#9c202c55,transparent 45%),
+   linear-gradient(115deg,#1a1015,#171116 55%,#281116);
+  margin-bottom:25px;
 }
-.hero-tag{
- color:#c58cff;font-size:12px;font-weight:bold;
- letter-spacing:3px;margin-bottom:17px;
+.hero:after{
+  content:"FR";position:absolute;right:45px;top:5px;
+  font-size:180px;font-weight:900;color:#ffffff08;
+  letter-spacing:-20px;pointer-events:none;
 }
-.hero h1{
- font-size:clamp(30px,4vw,48px);
- margin:0 0 15px;color:#f0ddff;
+.hero-content{position:relative;z-index:1;max-width:570px}
+.hero h1{font-size:36px}
+.hero p{font-size:13px;color:#b7aeb2;line-height:1.8;max-width:490px}
+.primary{
+  border:0;background:linear-gradient(110deg,#f0444d,#b9202d);
+  color:white;padding:12px 18px;border-radius:8px;
+  font-size:11px;font-weight:800;letter-spacing:.3px;
+  box-shadow:0 6px 22px #ed343e25;
 }
-.hero p{color:#b9a9c5;line-height:1.8;max-width:650px;margin:0}
+.primary:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.secondary{
+  background:#1a1a22;border:1px solid var(--border);color:white;
+  padding:11px 16px;border-radius:8px;font-size:11px;font-weight:700;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-bottom:32px;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stat-icon{color:var(--red);font-size:17px}
+.stat-number{font-size:27px;font-weight:900;margin-top:15px}
 .section-head{
- display:flex;justify-content:space-between;
- align-items:end;gap:15px;margin:40px 0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin:30px 0 16px;
 }
-.section-head h2{margin:0;font-size:25px}
-.section-head p{margin:8px 0 0;color:var(--muted);font-size:14px}
-.cards{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:22px;
+.section-head h2{font-size:16px;margin:0;font-weight:800}
+.section-head span{font-size:10px;color:var(--muted)}
+.application-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;
 }
 .app-card{
- min-height:330px;display:flex;flex-direction:column;
- background:linear-gradient(145deg,#20172a,#17121d);
- border:1px solid var(--border);
- border-radius:19px;padding:27px;
- transition:.25s;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:22px;position:relative;overflow:hidden;
+  transition:.2s;
 }
-.app-card:hover{
- transform:translateY(-5px);
- border-color:#a855e8;
- box-shadow:0 15px 35px #8b42bb22;
-}
+.app-card:hover{border-color:#74313a;transform:translateY(-2px)}
+.app-card.featured{border-color:#713039;background:linear-gradient(140deg,#1c1116,#111116 70%)}
+.app-top{display:flex;justify-content:space-between;align-items:center}
 .app-icon{
- width:52px;height:52px;border-radius:14px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#7135a0,#ad62e4);
- font-size:24px;margin-bottom:25px;
- box-shadow:0 7px 20px #a855e833;
+  width:43px;height:43px;border-radius:11px;
+  background:#ed343e18;color:#ff626a;display:grid;place-items:center;
+  font-size:19px;font-weight:900;
 }
-.app-card h3{font-size:21px;margin:0 0 14px}
-.app-card p{color:#b4a8be;line-height:1.7;font-size:14px;flex:1}
-.status{
- display:inline-block;width:max-content;
- padding:7px 12px;border-radius:25px;
- font-size:11px;font-weight:bold;letter-spacing:1px;
+.pill{
+  font-size:9px;font-weight:900;letter-spacing:1px;
+  border-radius:20px;padding:7px 10px;
 }
-.OPEN,.ACCEPTED{background:#123d2b;color:#65e8a5}
-.CLOSED,.REJECTED{background:#481c2b;color:#ff8298}
-.PENDING{background:#493715;color:#ffd36b}
-.apply{
- border:0;border-radius:9px;padding:14px;
- width:100%;margin-top:20px;
- background:linear-gradient(90deg,#8138b9,#b96bea);
- color:white;font-weight:bold;cursor:pointer;
- font-size:13px;letter-spacing:.5px;
+.open{background:#123021;color:#4fe09a;border:1px solid #245b3c}
+.closed{background:#32171a;color:#ff6971;border:1px solid #65252c}
+.app-card h3{font-size:16px;margin:20px 0 8px}
+.app-card p{font-size:11px;color:var(--muted);line-height:1.7;min-height:35px}
+.app-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);padding-top:16px;margin-top:18px;
 }
-.apply:hover{filter:brightness(1.15)}
-.apply:disabled{background:#39313f;color:#8e8495;cursor:not-allowed}
+.app-footer small{font-size:10px;color:var(--muted)}
+.apply-btn{
+  border:0;background:#ed343e;color:white;padding:9px 13px;
+  border-radius:7px;font-size:10px;font-weight:800;
+}
+.apply-btn:disabled{background:#33333b;color:#888;cursor:not-allowed}
 .panel{
- margin-top:38px;padding:28px;
- background:linear-gradient(145deg,#1b1424,#130e19);
- border:1px solid var(--border);border-radius:19px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:22px;
 }
-.panel-heading{margin-bottom:22px}
-.panel-heading h2{margin:0 0 8px;font-size:23px}
-.panel-heading p{margin:0;color:var(--muted);font-size:14px}
-.submission{
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;padding:17px 19px;
- background:#100b17;border:1px solid #30223e;
- border-radius:12px;margin-top:12px;
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th{
+  text-align:left;color:#777783;font-size:9px;letter-spacing:1px;
+  padding:14px 12px;border-bottom:1px solid var(--border);
 }
-.submission strong{font-size:14px}
-.submission small{display:block;color:var(--muted);margin-top:7px}
-.empty{color:var(--muted);padding:10px 0}
+td{padding:16px 12px;border-bottom:1px solid #202028;font-size:11px;color:#d5d5dc}
+tr:last-child td{border-bottom:0}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px}
+.empty-icon{font-size:30px;margin-bottom:12px}
+.form-panel{max-width:760px}
+.form-title{font-size:19px;font-weight:900;margin:0 0 7px}
+.form-description{font-size:11px;color:var(--muted);margin-bottom:25px}
+.field{margin:19px 0}
+.field label{display:block;font-size:11px;font-weight:700;margin-bottom:9px}
+.field label span{color:var(--muted);font-weight:400}
+.field input,.field textarea{
+  width:100%;background:#0c0c11;border:1px solid #30303a;
+  color:white;border-radius:8px;padding:13px;font-size:12px;outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--red)}
+.field textarea{min-height:100px;resize:vertical}
+.form-actions{display:flex;gap:10px;margin-top:25px}
+.admin-actions{display:flex;gap:7px}
+.accept,.reject{
+  border:0;border-radius:6px;padding:8px 10px;
+  color:white;font-size:9px;font-weight:800;
+}
+.accept{background:#167747}.reject{background:#a92732}
+.modal-bg{
+  display:none;position:fixed;inset:0;background:#000b;
+  z-index:50;align-items:center;justify-content:center;padding:15px;
+}
+.modal-bg.show{display:flex}
 .modal{
- display:none;position:fixed;inset:0;background:#000d;
- z-index:20;overflow-y:auto;padding:20px;
+  width:100%;max-width:430px;background:#15151b;
+  border:1px solid var(--border);border-radius:14px;padding:25px;
 }
-.modal.show{display:block}
-.form-box{
- max-width:700px;margin:25px auto;padding:30px;
- background:#191121;border:1px solid #8050a5;
- border-radius:18px;
+.modal h2{font-size:18px;margin:0 0 8px}
+.modal p{font-size:11px;color:var(--muted);line-height:1.7}
+.modal input{
+  width:100%;padding:12px;background:#09090d;color:white;
+  border:1px solid var(--border);border-radius:7px;margin:12px 0;
 }
-.form-box h2{color:#e3c5ff;margin-top:0}
-.question{margin:22px 0}
-.question label{display:block;font-weight:bold;line-height:1.6;margin-bottom:10px}
-.question textarea{
- width:100%;padding:14px;border-radius:9px;
- background:#0d0912;border:1px solid #49335c;
- color:white;font:15px Arial;resize:vertical;
+.notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:15px}
+.mobile-menu{display:none}
+@media(max-width:800px){
+  .sidebar{width:70px;padding:20px 9px}
+  .logo{padding:0 5px 30px}
+  .logo-name,.logo-sub,.nav-label,.nav-text,.sidebar-bottom .server-status,
+  .profile-info{display:none}
+  .nav-btn{justify-content:center;padding:14px 5px}
+  .nav-icon{font-size:18px}
+  .profile{justify-content:center;padding:16px 0 0}
+  .main{margin-left:70px;width:calc(100% - 70px);padding:20px 16px}
+  .application-grid{grid-template-columns:1fr}
+  .stats{gap:8px}
+  .stat{padding:13px}
+  .stat-number{font-size:22px}
+  .hero{padding:25px 20px}
+  .hero h1{font-size:29px}
+  .hero:after{right:5px;font-size:120px}
 }
-.question textarea:focus,#adminPassword:focus{outline:1px solid #bd79ff}
-.buttons{display:flex;gap:12px;margin-top:25px}
-.buttons button{
- flex:1;padding:14px;border:0;border-radius:9px;
- font-weight:bold;cursor:pointer;
-}
-.submit{background:#a855e8;color:white}
-.cancel{background:#39303f;color:white}
-.message{display:none;color:#65e8a5}
-.error{display:none;color:#ff8298}
-.admin-entry{
- background:#100b17;border:1px solid #49305e;
- border-radius:13px;padding:20px;margin:15px 0;
-}
-.admin-entry h3{margin-top:0;color:#e4c5ff}
-.answer{color:#c7b9d1;line-height:1.7;font-size:14px}
-.admin-actions{display:flex;gap:12px;margin-top:20px}
-.admin-actions button{
- flex:1;border:0;border-radius:8px;padding:13px;
- color:white;font-weight:bold;cursor:pointer;
-}
-.accept{background:#167447}
-.reject{background:#a42e48}
-#adminPassword{
- width:100%;padding:14px;border-radius:9px;
- border:1px solid #49335c;background:#0d0912;color:white;
-}
-.admin-content{display:none;margin-top:25px}
-footer{
- text-align:center;color:#71657b;font-size:12px;
- margin:45px 0 15px;
-}
-@media(max-width:1050px){
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:700px){
- .sidebar{
-  position:relative;width:100%;height:auto;
-  padding:15px 18px;border-right:0;border-bottom:1px solid var(--border);
- }
- .brand{margin:0}
- .nav-title,.sidebar-bottom{display:none}
- .nav-link{display:inline-block;margin:13px 5px 0 0;padding:10px}
- .main{margin:0;padding:22px 15px}
- .hero{padding:27px 22px}
- .cards{grid-template-columns:1fr}
- .app-card{min-height:290px}
- .section-head{align-items:start;flex-direction:column}
- .panel{padding:20px}
- .submission{align-items:flex-start;flex-direction:column}
- .buttons,.admin-actions{flex-direction:column}
+@media(max-width:430px){
+  .stats{grid-template-columns:1fr}
+  .topbar{margin-bottom:22px}
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
 <aside class="sidebar">
- <div class="brand">
-  <div class="brand-icon">F</div>
-  <div>
-   <h2>FABLE RISE MC</h2>
-   <small>Applications Portal</small>
+  <div class="logo">
+    <div class="logo-icon">F</div>
+    <div>
+      <div class="logo-name">FABLE RISE</div>
+      <div class="logo-sub">MINECRAFT NETWORK</div>
+    </div>
   </div>
- </div>
 
- <div class="nav-title">MENU</div>
- <a class="nav-link active" href="#home">⌂ &nbsp; Home</a>
- <a class="nav-link" href="#applications">▣ &nbsp; Applications</a>
- <a class="nav-link" href="#submissions">◷ &nbsp; My Submissions</a>
+  <div class="nav-label">MENU</div>
+  <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard',this)">
+    <span class="nav-icon">▦</span><span class="nav-text">Dashboard</span>
+  </button>
+  <button class="nav-btn" data-page="applications" onclick="showPage('applications',this)">
+    <span class="nav-icon">▤</span><span class="nav-text">Applications</span>
+  </button>
+  <button class="nav-btn" data-page="submissions" onclick="showPage('submissions',this)">
+    <span class="nav-icon">◷</span><span class="nav-text">Your Submissions</span>
+  </button>
 
- <div class="sidebar-bottom">
-  FABLE RISE MC<br>
-  Official Applications Portal<br>
-  © All Rights Reserved
- </div>
+  <div class="nav-label" style="margin-top:28px">MANAGEMENT</div>
+  <button class="nav-btn" onclick="adminLogin()">
+    <span class="nav-icon">⚙</span><span class="nav-text">Admin Room</span>
+  </button>
+
+  <div class="sidebar-bottom">
+    <div class="server-status">
+      <div class="status-line"><span class="dot"></span> Network Online</div>
+      <div class="server-small">Fable Rise MC</div>
+    </div>
+    <div class="profile">
+      <div class="avatar">F</div>
+      <div class="profile-info">
+        <div class="profile-name">Fable Player</div>
+        <div class="profile-role">Community Member</div>
+      </div>
+    </div>
+  </div>
 </aside>
 
-<main class="main" id="home">
+<main class="main">
+  <header class="topbar">
+    <div class="breadcrumb">FABLE RISE <span style="color:#555"> / </span> <b id="crumb">Dashboard</b></div>
+    <div class="top-right">
+      <span class="online">● SYSTEM ONLINE</span>
+      <div class="top-avatar">F</div>
+    </div>
+  </header>
 
- <div class="topbar">
-  <small>FABLE RISE / APPLICATIONS</small>
-  <div class="server-pill">✦ OFFICIAL SERVER PORTAL</div>
- </div>
+  <!-- DASHBOARD -->
+  <section class="page active" id="dashboard">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">WELCOME TO FABLE RISE</div>
+        <h1>Build Your Legacy.</h1>
+        <p>Become part of our team. Choose your role, submit your application, and take your place in the Fable Rise community.</p>
+        <button class="primary" onclick="showPage('applications')">EXPLORE APPLICATIONS →</button>
+      </div>
+    </div>
 
- <section class="hero">
-  <div class="hero-tag">WELCOME TO FABLE RISE MC</div>
-  <h1>Join Our Team</h1>
-  <p>
-   Choose the application that matches your skills and interests.
-   Complete your form honestly and our management team will review it.
-   We look forward to having you on the team!
-  </p>
- </section>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-top">AVAILABLE POSITIONS <span class="stat-icon">▤</span></div>
+        <div class="stat-number">02</div>
+      </div>
+      <div class="stat">
+        <div class="stat-top">YOUR APPLICATIONS <span class="stat-icon">◷</span></div>
+        <div class="stat-number" id="dashTotal">00</div>
+      </div>
+      <div class="stat">
+        <div class="stat-top">NETWORK STATUS <span class="stat-icon">◉</span></div>
+        <div class="stat-number" style="font-size:19px;color:#45d98e">ONLINE</div>
+      </div>
+    </div>
 
- <section id="applications">
-  <div class="section-head">
-   <div>
-    <h2>Available Applications</h2>
-    <p>Choose from the forms below to get started.</p>
-   </div>
-  </div>
-  <div class="cards" id="cards"></div>
- </section>
+    <div class="section-head">
+      <h2>Featured Applications</h2>
+      <span>JOIN OUR TEAM</span>
+    </div>
+    <div class="application-grid" id="featuredGrid"></div>
+  </section>
 
- <section class="panel" id="submissions">
-  <div class="panel-heading">
-   <h2>Your Submissions</h2>
-   <p>Track the status of your form submissions on this browser.</p>
-  </div>
-  <div id="mySubmissions"></div>
- </section>
+  <!-- APPLICATIONS -->
+  <section class="page" id="applications">
+    <div class="eyebrow">JOIN THE TEAM</div>
+    <h1>Applications</h1>
+    <p class="subtitle">Choose the position that fits your skills and become a part of Fable Rise MC.</p>
+    <div class="section-head">
+      <h2>Available Positions</h2><span>SELECT A ROLE</span>
+    </div>
+    <div class="application-grid" id="allApps"></div>
+  </section>
 
- <section class="panel" id="admin">
-  <div class="panel-heading">
-   <h2>Admin Room</h2>
-   <p>Private application management.</p>
-  </div>
-  <input id="adminPassword" type="password" placeholder="Enter admin password">
-  <button class="apply" onclick="openAdmin()">OPEN ADMIN ROOM</button>
-  <div class="admin-content" id="adminContent">
-   <div class="panel-heading" style="margin-top:25px">
-    <h2>Application Management</h2>
-    <p>Review and manage submitted applications.</p>
-   </div>
-   <div id="adminApplications"></div>
-  </div>
- </section>
+  <!-- FORM -->
+  <section class="page" id="applyForm">
+    <div class="eyebrow">APPLICATION PORTAL</div>
+    <h1 id="formHeading">Application</h1>
+    <p class="subtitle">Fill in every required field carefully. Make sure your answers are accurate.</p>
+    <div class="panel form-panel" style="margin-top:25px">
+      <h2 class="form-title" id="formName"></h2>
+      <div class="form-description">FABLE RISE MC · TEAM RECRUITMENT</div>
+      <form id="applicationForm">
+        <div id="questions"></div>
+        <div class="form-actions">
+          <button class="primary" type="submit">SUBMIT APPLICATION →</button>
+          <button class="secondary" type="button" onclick="showPage('applications')">CANCEL</button>
+        </div>
+      </form>
+    </div>
+  </section>
 
- <footer>FABLE RISE MC © ALL RIGHTS RESERVED</footer>
+  <!-- SUBMISSIONS -->
+  <section class="page" id="submissions">
+    <div class="eyebrow">TRACK YOUR PROGRESS</div>
+    <h1>Your Submissions</h1>
+    <p class="subtitle">View the applications you have submitted and check their current status.</p>
+    <div class="panel" style="margin-top:25px">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>APPLICATION</th><th>DATE</th><th>STATUS</th></tr></thead>
+          <tbody id="submissionRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="submissionEmpty">
+        <div class="empty-icon">▤</div>
+        No applications submitted yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="page" id="admin">
+    <div class="eyebrow">CONTROL CENTER</div>
+    <h1>Admin Room</h1>
+    <p class="subtitle">Review and manage submitted applications.</p>
+    <div class="stats" style="margin-top:25px">
+      <div class="stat"><div class="stat-top">TOTAL</div><div class="stat-number" id="adminTotal">0</div></div>
+      <div class="stat"><div class="stat-top">PENDING</div><div class="stat-number" id="adminPending">0</div></div>
+      <div class="stat"><div class="stat-top">ACCEPTED</div><div class="stat-number" id="adminAccepted">0</div></div>
+    </div>
+    <div class="panel">
+      <div class="section-head" style="margin-top:0">
+        <h2>All Applications</h2><span>APPLICATION MANAGEMENT</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>PLAYER</th><th>POSITION</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+          <tbody id="adminRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="adminEmpty">No applications received yet.</div>
+    </div>
+  </section>
 </main>
+</div>
 
-<div class="modal" id="modal">
- <div class="form-box">
-  <h2 id="formTitle"></h2>
-  <form id="applicationForm">
-   <div id="questions"></div>
-   <div class="buttons">
-    <button class="submit" id="submitButton" type="submit">SUBMIT FORM</button>
-    <button class="cancel" type="button" onclick="closeForm()">CANCEL</button>
-   </div>
-   <p class="message" id="message">Application submitted successfully!</p>
-   <p class="error" id="errorMessage"></p>
-  </form>
- </div>
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <h2>Admin Authentication</h2>
+    <p>Enter the administrator password to access the control center.</p>
+    <input type="password" id="adminPassword" placeholder="Enter password">
+    <div style="display:flex;gap:9px">
+      <button class="primary" onclick="checkAdmin()">LOGIN</button>
+      <button class="secondary" onclick="closeLogin()">CANCEL</button>
+    </div>
+    <div class="notice" id="loginError"></div>
+  </div>
 </div>
 
 <script>
+// Add your NEW Make webhook URL here if you use Make.
 const MAKE_WEBHOOK_URL = "PUT_YOUR_NEW_MAKE_WEBHOOK_URL_HERE";
-const ADMIN_PASSWORD = "Elbahnasawi";
-const STORAGE_KEY = "fable_applications";
 
-const applications = [
- {
-  name:"Staff Application",
-  icon:"▣",
-  description:"Welcome to the FABLE RISE Staff Team! Help us support players and maintain the quality of our server.",
-  status:"OPEN",
-  questions:[
-   "Whats ur ign (in Game name ) ? ما هو اسمك في اللعبه ؟",
-   "Whats ur age ? ما عمرك",
-   "Can u record ? هل تقدر تسجل مقاطع فيديو ؟",
-   "Do u have mic ? عندك مايك ؟",
-   "Whats ur experience? ما هي خبراتك ؟",
-   "Why u chose our server? لماذا اخترت سيرفرنا ؟",
-   "Do u want to add something more ? هل تبي تضيف شي تاني ؟"
-  ]
- },
- {
-  name:"Media Application",
-  icon:"▶",
-  description:"Apply as a content creator for FABLE RISE MC. Share your videos, platforms and content portfolio.",
-  status:"CLOSED",
-  questions:[
-   "whats your in game name ?",
-   "whats your discord name ?",
-   "send video link here"
-  ]
- },
- {
-  name:"Builder / Developer Application",
-  icon:"⚙",
-  description:"Join the FABLE RISE development team. Share your programming skills, Minecraft experience and previous projects.",
-  status:"OPEN",
-  questions:[
-   "What is your Discord username?",
-   "What is your Minecraft username?",
-   "Send us your Play.Hosting account username.",
-   "If you and the development team were asked to create a completely new season for Fable Rise MC, what plugins would you use, and what would be the first thing you start working on?",
-   "Can you develop a complete plugin by yourself? Explain your latest project and the biggest challenges you faced.",
-   "If the server experiences severe lag, how would you identify and solve the problem?",
-   "Do you have knowledge of programming languages? (Optional)"
-  ],
-  optional:[6]
- }
-];
+// Change this password before publishing.
+// This is a basic client-side gate, NOT secure authentication.
+const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
 
-const cards=document.getElementById("cards");
-const modal=document.getElementById("modal");
-const form=document.getElementById("applicationForm");
-let selected=null;
-
-function getEntries(){
- try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}
- catch(e){return []}
-}
-function saveEntries(entries){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(entries));
-}
-
-function renderCards(){
- cards.innerHTML="";
- applications.forEach((app,index)=>{
-  const card=document.createElement("article");
-  card.className="app-card";
-
-  const icon=document.createElement("div");
-  icon.className="app-icon";
-  icon.textContent=app.icon;
-
-  const title=document.createElement("h3");
-  title.textContent=app.name;
-
-  const desc=document.createElement("p");
-  desc.textContent=app.description;
-
-  const status=document.createElement("span");
-  status.className="status "+app.status;
-  status.textContent=app.status;
-
-  const button=document.createElement("button");
-  button.className="apply";
-  button.textContent=app.status==="OPEN"?"➜  SUBMIT FORM":"APPLICATION CLOSED";
-  button.disabled=app.status!=="OPEN";
-  button.onclick=()=>openForm(index);
-
-  card.append(icon,title,desc,status,button);
-  cards.appendChild(card);
- });
-}
-
-function openForm(index){
- selected=applications[index];
- document.getElementById("formTitle").textContent=selected.name;
- const area=document.getElementById("questions");
- area.innerHTML="";
-
- selected.questions.forEach((q,i)=>{
-  const div=document.createElement("div");
-  div.className="question";
-
-  const label=document.createElement("label");
-  label.textContent=q;
-
-  const input=document.createElement("textarea");
-  input.name="question_"+i;
-  input.rows=3;
-
-  const optional=selected.optional?.includes(i);
-  input.required=!optional;
-  if(optional)input.placeholder="Optional";
-
-  div.append(label,input);
-  area.appendChild(div);
- });
-
- document.getElementById("message").style.display="none";
- document.getElementById("errorMessage").style.display="none";
- modal.classList.add("show");
-}
-function closeForm(){modal.classList.remove("show")}
-
-form.addEventListener("submit",async e=>{
- e.preventDefault();
- if(!selected)return;
-
- const button=document.getElementById("submitButton");
- const error=document.getElementById("errorMessage");
- button.disabled=true;
- button.textContent="SENDING...";
- error.style.display="none";
-
- const answers=selected.questions.map((q,i)=>({
-  question:q,
-  answer:form.elements["question_"+i].value
- }));
-
- const entry={
-  id:Date.now().toString(),
-  type:selected.name,
-  answers,
-  date:new Date().toISOString(),
-  status:"PENDING",
-  reviewedBy:""
- };
-
- const entries=getEntries();
- entries.push(entry);
- saveEntries(entries);
-
- try{
-  if(MAKE_WEBHOOK_URL.includes("PUT_YOUR_NEW"))throw new Error("Add your Make URL");
-  await fetch(MAKE_WEBHOOK_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(entry)
-  });
-  document.getElementById("message").textContent="Application submitted!";
-  document.getElementById("message").style.display="block";
- }catch(err){
-  console.error(err);
-  error.textContent="Saved on this browser, but sending to Make failed.";
-  error.style.display="block";
-  document.getElementById("message").textContent="Application saved locally.";
-  document.getElementById("message").style.display="block";
- }
-
- form.reset();
- renderMySubmissions();
- button.disabled=false;
- button.textContent="SUBMIT FORM";
-});
-
-function renderMySubmissions(){
- const area=document.getElementById("mySubmissions");
- const entries=getEntries();
- area.innerHTML="";
-
- if(!entries.length){
-  area.innerHTML='<p class="empty">No applications submitted from this browser yet.</p>';
-  return;
- }
-
- [...entries].reverse().forEach(entry=>{
-  const row=document.createElement("div");
-  row.className="submission";
-
-  const info=document.createElement("div");
-  const title=document.createElement("strong");
-  title.textContent=entry.type;
-  const date=document.createElement("small");
-  date.textContent=new Date(entry.date).toLocaleString();
-  info.append(title,date);
-
-  const status=document.createElement("span");
-  status.className="status "+entry.status;
-  status.textContent=entry.status;
-
-  row.append(info,status);
-  area.appendChild(row);
- });
-}
-
-function openAdmin(){
- const password=document.getElementById("adminPassword").value;
- if(password.trim()!==ADMIN_PASSWORD.trim()){
-  alert("Wrong password!");
-  return;
- }
- document.getElementById("adminContent").style.display="block";
- renderAdmin();
-}
-
-function renderAdmin(){
- const area=document.getElementById("adminApplications");
- const entries=getEntries();
- area.innerHTML="";
-
- if(!entries.length){
-  area.innerHTML='<p class="empty">No applications found on this browser.</p>';
-  return;
- }
-
- [...entries].reverse().forEach(entry=>{
-  const box=document.createElement("div");
-  box.className="admin-entry";
-
-  const title=document.createElement("h3");
-  title.textContent=entry.type;
-  box.appendChild(title);
-
-  const date=document.createElement("p");
-  date.className="answer";
-  date.textContent="Submitted: "+new Date(entry.date).toLocaleString();
-  box.appendChild(date);
-
-  const status=document.createElement("span");
-  status.className="status "+entry.status;
-  status.textContent=entry.status;
-  box.appendChild(status);
-
-  (entry.answers||[]).forEach(item=>{
-   const p=document.createElement("p");
-   p.className="answer";
-   p.textContent=item.question+" : "+item.answer;
-   box.appendChild(p);
-  });
-
-  const reviewer=document.createElement("p");
-  reviewer.className="answer";
-  reviewer.textContent=entry.reviewedBy?"Reviewed by: "+entry.reviewedBy:"Not reviewed yet";
-  box.appendChild(reviewer);
-
-  if(entry.status==="PENDING"){
-   const actions=document.createElement("div");
-   actions.className="admin-actions";
-
-   const accept=document.createElement("button");
-   accept.className="accept";
-   accept.textContent="✓ ACCEPT";
-   accept.onclick=()=>updateStatus(entry.id,"ACCEPTED");
-
-   const reject=document.createElement("button");
-   reject.className="reject";
-   reject.textContent="✕ REJECT";
-   reject.onclick=()=>updateStatus(entry.id,"REJECTED");
-
-   actions.append(accept,reject);
-   box.appendChild(actions);
+const applications = {
+  "Staff Application":{
+    icon:"♜",status:"OPEN",
+    description:"Help manage the server, support players, and keep our community safe.",
+    questions:[
+      "Whats ur ign (in Game name ) ? ما هو اسمك في اللعبه ؟",
+      "Whats ur age ? ما عمرك",
+      "Can u record ? هل تقدر تسجل مقاطع فيديو ؟",
+      "Do u have mic ? عندك مايك ؟",
+      "Whats ur experience? ما هي خبراتك ؟",
+      "Why u chose our server? لماذا اخترت سيرفرنا ؟",
+      "Do u want to add something more ? هل تبي تضيف شي تاني ؟"
+    ]
+  },
+  "Media Application":{
+    icon:"▣",status:"CLOSED",
+    description:"Create content, record videos, and help Fable Rise reach more players.",
+    questions:[
+      "whats your in game name ?",
+      "whats your discord name ?",
+      "send video link here"
+    ]
+  },
+  "Builder / Developer":{
+    icon:"⌘",status:"OPEN",
+    description:"Help us build new experiences and develop the future of Fable Rise MC.",
+    questions:[
+      "What is your Discord username?",
+      "What is your Minecraft username?",
+      "Send us your Play.Hosting account username.",
+      "If you and the development team were asked to create a completely new season for Fable Rise MC, what plugins would you use, and what would be the first thing you start working on?",
+      "Can you develop a complete plugin by yourself? Explain your latest project and the biggest challenges you faced.",
+      "If the server experiences severe lag, how would you identify and solve the problem?",
+      "Do you have knowledge of programming languages? (Optional)"
+    ],
+    optional:[6]
   }
+};
 
-  area.appendChild(box);
- });
+let currentApplication = "";
+const STORAGE_KEY = "fable_rise_applications_v2";
+
+function getSubmissions(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []}
+  catch(e){return []}
 }
-
-function updateStatus(id,status){
- const entries=getEntries();
- const index=entries.findIndex(e=>e.id===id);
- if(index===-1)return;
-
- entries[index].status=status;
- entries[index].reviewedBy="FABLE RISE ADMIN";
- saveEntries(entries);
- renderAdmin();
- renderMySubmissions();
+function saveSubmissions(data){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
+function showPage(page,button){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  else{
+    const nav=document.querySelector('[data-page="'+page+'"]');
+    if(nav)nav.classList.add("active");
+  }
+  const names={
+    dashboard:"Dashboard",applications:"Applications",
+    submissions:"Your Submissions",applyForm:"Application Form",admin:"Admin Room"
+  };
+  document.getElementById("crumb").textContent=names[page]||page;
+  if(page==="submissions")renderSubmissions();
+  if(page==="admin")renderAdmin();
+  window.scrollTo(0,0);
+}
+function makeCard(name,data){
+  const isOpen=data.status==="OPEN";
+  return `
+  <article class="app-card ${name==="Staff Application"?"featured":""}">
+    <div class="app-top">
+      <div class="app-icon">${data.icon}</div>
+      <span class="pill ${isOpen?"open":"closed"}">${data.status}</span>
+    </div>
+    <h3>${name}</h3>
+    <p>${data.description}</p>
+    <div class="app-footer">
+      <small>FABLE RISE MC · TEAM</small>
+      <button class="apply-btn" ${isOpen?"":"disabled"} onclick="startApplication('${name}')">
+        ${isOpen?"APPLY NOW →":"CLOSED"}
+      </button>
+    </div>
+  </article>`;
+}
+function renderCards(){
+  const html=Object.entries(applications).map(([name,data])=>makeCard(name,data)).join("");
+  document.getElementById("allApps").innerHTML=html;
+  document.getElementById("featuredGrid").innerHTML=html;
+}
+function startApplication(name){
+  const app=applications[name];
+  if(!app||app.status!=="OPEN")return;
+  currentApplication=name;
+  document.getElementById("formHeading").textContent=name;
+  document.getElementById("formName").textContent=name;
+  document.getElementById("questions").innerHTML=app.questions.map((q,i)=>{
+    const optional=app.optional&&app.optional.includes(i);
+    return `<div class="field">
+      <label>${i+1}. ${q} ${optional?'<span>(Optional)</span>':'<span>*</span>'}</label>
+      <textarea name="answer${i}" ${optional?"":"required"} placeholder="Type your answer here..."></textarea>
+    </div>`;
+  }).join("");
+  document.getElementById("applicationForm").reset();
+  showPage("applyForm");
+}
+document.getElementById("applicationForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const app=applications[currentApplication];
+  const formData=new FormData(this);
+  const answers=app.questions.map((q,i)=>({
+    question:q,
+    answer:(formData.get("answer"+i)||"").toString().trim()
+  }));
+  const submission={
+    id:Date.now(),
+    name:currentApplication,
+    date:new Date().toLocaleString(),
+    status:"PENDING",
+    answers
+  };
+  const all=getSubmissions();
+  all.unshift(submission);
+  saveSubmissions(all);
 
+  if(MAKE_WEBHOOK_URL.startsWith("https://")){
+    try{
+      await fetch(MAKE_WEBHOOK_URL,{
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=UTF-8"},
+        body:JSON.stringify(submission)
+      });
+    }catch(error){
+      console.error("Webhook error:",error);
+    }
+  }
+  alert("Your application has been saved!");
+  updateStats();
+  showPage("submissions");
+});
+function renderSubmissions(){
+  const data=getSubmissions();
+  const body=document.getElementById("submissionRows");
+  document.getElementById("submissionEmpty").style.display=data.length?"none":"block";
+  body.innerHTML=data.map(s=>`
+    <tr>
+      <td><b>${escapeHTML(s.name)}</b></td>
+      <td>${escapeHTML(s.date)}</td>
+      <td>${statusPill(s.status)}</td>
+    </tr>`).join("");
+}
+function statusPill(status){
+  const color=status==="ACCEPTED"?"open":status==="REJECTED"?"closed":"";
+  return `<span class="pill ${color}" style="${color?"":"background:#29252a;color:#e5c36b"}">${escapeHTML(status)}</span>`;
+}
+function renderAdmin(){
+  const data=getSubmissions();
+  document.getElementById("adminTotal").textContent=data.length;
+  document.getElementById("adminPending").textContent=data.filter(x=>x.status==="PENDING").length;
+  document.getElementById("adminAccepted").textContent=data.filter(x=>x.status==="ACCEPTED").length;
+  document.getElementById("adminEmpty").style.display=data.length?"none":"block";
+  document.getElementById("adminRows").innerHTML=data.map(s=>`
+    <tr>
+      <td><b>${escapeHTML(s.answers?.[0]?.answer||"Unknown")}</b></td>
+      <td>${escapeHTML(s.name)}</td>
+      <td>${escapeHTML(s.date)}</td>
+      <td>${statusPill(s.status)}</td>
+      <td><div class="admin-actions">
+        <button class="accept" onclick="review(${s.id},'ACCEPTED')">ACCEPT</button>
+        <button class="reject" onclick="review(${s.id},'REJECTED')">REJECT</button>
+        <button class="secondary" onclick="viewApplication(${s.id})">VIEW</button>
+      </div></td>
+    </tr>`).join("");
+}
+function review(id,status){
+  const data=getSubmissions();
+  const item=data.find(s=>s.id===id);
+  if(!item)return;
+  item.status=status;
+  saveSubmissions(data);
+  renderAdmin();
+}
+function viewApplication(id){
+  const item=getSubmissions().find(s=>s.id===id);
+  if(!item)return;
+  const answers=item.answers.map(a=>a.question+"\n"+(a.answer||"(No answer)")).join("\n\n");
+  alert(item.name+"\n\n"+answers);
+}
+function adminLogin(){
+  document.getElementById("loginModal").classList.add("show");
+  document.getElementById("adminPassword").value="";
+  document.getElementById("loginError").textContent="";
+}
+function closeLogin(){
+  document.getElementById("loginModal").classList.remove("show");
+}
+function checkAdmin(){
+  if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
+    closeLogin();
+    showPage("admin");
+  }else{
+    document.getElementById("loginError").textContent="Incorrect password.";
+  }
+}
+function updateStats(){
+  document.getElementById("dashTotal").textContent=String(getSubmissions().length).padStart(2,"0");
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
 renderCards();
-renderMySubmissions();
+updateStats();
 </script>
 </body>
 </html>
