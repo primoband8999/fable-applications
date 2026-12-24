@@ -8,97 +8,74 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
-.sidebar{
- position:fixed;left:0;top:0;bottom:0;width:280px;
- background:#160909;border-right:1px solid #301414;padding:16px;
-}
-.brand{display:flex;align-items:center;gap:13px;margin:7px 0 34px}
-.brand-logo{
- width:47px;height:47px;border-radius:13px;
- background:linear-gradient(135deg,#ff2929,#a90000);
- box-shadow:0 0 20px #e21d1d35;
-}
-.brand-name{font-weight:800;color:#ed7777;font-size:19px}
-.brand-sub{font-size:11px;color:#8e8585;margin-top:6px}
-.home{
- height:51px;border:1px solid #4a2020;border-radius:12px;
- background:#321414;color:#ed8585;display:flex;
- align-items:center;padding:0 17px;gap:10px;
- font-size:14px;font-weight:600;
-}
-.main{margin-left:280px;padding:48px;max-width:1450px}
-.welcome{
- margin:0 auto 43px;max-width:960px;min-height:137px;
- padding:33px 32px;border:1px solid #4b2222;border-radius:27px;
- background:linear-gradient(105deg,#260b0b,#170909 75%,#100808);
-}
-.welcome h1{font-size:29px;color:#ed777d;margin:0 0 13px;font-weight:800}
-.welcome p{font-size:13px;color:#d1c5c5;margin:0;line-height:1.7}
-.content{max-width:960px;margin:auto}
-.heading{font-size:23px;font-weight:800;margin:0 0 9px}
-.redline{width:30px;height:4px;background:#d52a30;margin:0 0 14px;border-radius:5px}
-.intro{font-size:12px;color:#aaa;margin:0 0 26px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{
- min-width:0;min-height:320px;padding:32px;
- background:#202020;border:1px solid #393939;border-radius:17px;
- display:flex;flex-direction:column;
-}
-.card-icon{
- width:48px;height:48px;border-radius:13px;
- background:linear-gradient(145deg,#f02e35,#a80d14);
- box-shadow:0 5px 18px #e51b1b38;
- display:grid;place-items:center;font-size:22px;color:white;
- margin-bottom:25px;
-}
-.card h2{font-size:18px;line-height:1.5;margin:0 0 12px;font-weight:800}
-.card p{font-size:12px;line-height:1.9;color:#aaa;margin:0 0 23px}
-.card button{
- margin-top:auto;width:100%;padding:12px;border:0;border-radius:8px;
- background:#c92029;color:white;font-weight:800;font-size:11px;
-}
-.card button:hover{background:#ed3039}
-.card button:disabled{background:#444;color:#aaa;cursor:not-allowed}
-.status{font-size:10px;color:#65d69b;margin-top:12px;font-weight:700}
-.status.closed{color:#f07878}
-.overlay{
- display:none;position:fixed;inset:0;background:#000c;z-index:20;
- align-items:center;justify-content:center;padding:18px;overflow:auto;
-}
-.overlay.show{display:flex}
-.form-box{
- width:100%;max-width:650px;max-height:90vh;overflow:auto;
- background:#191313;border:1px solid #592323;border-radius:17px;padding:27px;
-}
-.form-box h2{font-size:23px;color:#ed777d;margin:0 0 8px}
-.form-box .sub{font-size:12px;color:#aaa;margin-bottom:24px}
+body{margin:0;background:#08070d;color:#f5f3fa;font-family:Inter,Arial,sans-serif}
+:root{--purple:#8955ed;--light:#b99aff;--border:#302640;--panel:#191620}
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:#100d17;border-right:1px solid var(--border);padding:20px}
+.brand{display:flex;align-items:center;gap:12px;margin:5px 0 38px}
+.brand-logo{width:45px;height:45px;border-radius:12px;background:linear-gradient(140deg,#a77aff,#5124a5);display:grid;place-items:center;font-size:23px;font-weight:900}
+.brand-name{font-weight:800;font-size:17px}
+.brand-sub{font-size:10px;color:#91869e;margin-top:5px}
+.nav-label{font-size:10px;color:#786d85;letter-spacing:1.5px;margin:20px 10px 10px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-radius:9px;background:transparent;color:#a59caf;text-align:left;font-size:12px;font-weight:600;margin:4px 0}
+.nav-btn:hover,.nav-btn.active{background:#39245c;color:#fff}
+.nav-btn.active{box-shadow:inset 3px 0 var(--purple)}
+.sidebar-bottom{position:absolute;bottom:20px;left:20px;right:20px;border-top:1px solid var(--border);padding-top:17px;font-size:11px;color:#a59caf}
+.main{margin-left:260px;padding:42px 4%;max-width:1500px}
+.welcome{max-width:1000px;margin:0 auto 40px;padding:32px;border:1px solid #49316c;border-radius:20px;background:linear-gradient(110deg,#281942,#171020 80%)}
+.welcome h1{margin:0 0 12px;color:#c3a3ff;font-size:28px}
+.welcome p{font-size:12px;color:#c4b8d4;line-height:1.8;margin:0}
+.content{max-width:1000px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.heading{font-size:23px;font-weight:800;margin:0 0 10px}
+.line{height:4px;width:32px;background:var(--purple);border-radius:5px;margin-bottom:14px}
+.intro{font-size:12px;color:#a59caf;margin:0 0 25px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#201d27;border:1px solid #393142;border-radius:15px;padding:25px;min-height:315px;display:flex;flex-direction:column}
+.card:hover{border-color:#8054c8;transform:translateY(-2px)}
+.card-icon{width:46px;height:46px;border-radius:12px;background:#38245a;color:#c4a3ff;display:grid;place-items:center;font-size:21px;margin-bottom:22px}
+.card h2{font-size:16px;line-height:1.5;margin:0 0 10px}
+.card p{font-size:11px;color:#aaa1b5;line-height:1.8;margin:0 0 20px}
+.card button,.primary{margin-top:auto;border:0;border-radius:8px;background:var(--purple);color:white;padding:12px;font-weight:800;font-size:11px;cursor:pointer}
+.card button:hover,.primary:hover{background:#a17af4}
+.card button:disabled{background:#45404c;color:#aaa;cursor:not-allowed}
+.status{font-size:10px;color:#64d99c;margin-top:12px}
+.status.closed{color:#f18a8a}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:22px;margin-top:22px}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th{text-align:left;font-size:9px;color:#94889f;letter-spacing:1px;padding:13px;border-bottom:1px solid var(--border)}
+td{padding:15px 13px;border-bottom:1px solid #302a39;font-size:11px;color:#e4ddec}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto}
+.empty{text-align:center;padding:35px;color:#958a9e;font-size:12px}
 .field{margin:18px 0}
-.field label{display:block;font-size:12px;font-weight:600;margin-bottom:9px;line-height:1.6}
-.field textarea{
- display:block;width:100%;min-height:85px;resize:vertical;
- background:#0d0b0b;color:white;border:1px solid #453030;
- border-radius:8px;padding:12px;font:12px Inter,Arial;outline:none;
-}
-.field textarea:focus{border-color:#d52a30}
-.actions{display:flex;gap:10px;margin-top:22px}
-.actions button{padding:12px 18px;border:0;border-radius:8px;font-weight:700;font-size:11px}
-.submit{background:#c92029;color:white}
-.cancel{background:#333;color:white}
-@media(max-width:1050px){
- .sidebar{width:220px}.main{margin-left:220px;padding:35px 25px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.field label{display:block;font-size:12px;font-weight:600;line-height:1.7;margin-bottom:8px}
+.field textarea{width:100%;min-height:85px;background:#0e0b13;color:white;border:1px solid #40354d;border-radius:8px;padding:12px;font:12px Inter;outline:none}
+.field textarea:focus{border-color:var(--purple)}
+.form-box{max-width:680px}
+.form-box h2{color:#c3a3ff;margin-top:0}
+.actions{display:flex;gap:10px;margin-top:20px}
+.secondary{background:#35303d;color:white;border:1px solid #4a4053;border-radius:8px;padding:11px 15px;font-size:11px;cursor:pointer}
+.pill{display:inline-block;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:800}
+.pending{background:#45391d;color:#f4d27d}
+.accepted{background:#143d2a;color:#6de2a0}
+.rejected{background:#481e2c;color:#ff91a8}
+.admin-actions{display:flex;gap:5px;flex-wrap:wrap}
+.accept,.reject,.view{border:0;border-radius:6px;padding:8px;font-size:9px;font-weight:800;cursor:pointer}
+.accept{background:#19764a;color:white}
+.reject{background:#9c2c49;color:white}
+.view{background:#44345d;color:white}
+.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:680px;max-height:90vh;overflow:auto;background:#17131f;border:1px solid #49316c;border-radius:15px;padding:25px}
+.modal h2{color:#c3a3ff;margin-top:0}
+.modal p{font-size:12px;line-height:1.8;color:#c7bdcf;white-space:pre-wrap}
+.modal input{width:100%;padding:12px;margin:12px 0;background:#0b0910;border:1px solid #493d58;border-radius:8px;color:white}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
- .sidebar{width:70px;padding:12px 9px}
- .brand{justify-content:center}.brand-logo{width:45px;height:45px}
- .brand-name,.brand-sub,.home span:last-child{display:none}
- .home{justify-content:center;padding:0}
- .main{margin-left:70px;padding:22px 14px}
- .welcome{padding:25px 20px;margin-bottom:32px}
- .welcome h1{font-size:23px}
- .cards{grid-template-columns:1fr}
- .card{min-height:270px}
+.sidebar{width:68px;padding:12px 8px}.brand{justify-content:center}.brand-name,.brand-sub,.nav-label,.nav-text,.sidebar-bottom{display:none}
+.nav-btn{justify-content:center;padding:14px 5px}.main{margin-left:68px;padding:22px 13px}
+.cards{grid-template-columns:1fr}.welcome{padding:23px 18px}.welcome h1{font-size:22px}
 }
 </style>
 </head>
@@ -106,50 +83,100 @@ body{margin:0;background:#080808;color:#f5f5f5;font-family:Inter,Arial,sans-seri
 
 <aside class="sidebar">
  <div class="brand">
-  <div class="brand-logo"></div>
-  <div>
-   <div class="brand-name">Fable Rise MC</div>
-   <div class="brand-sub">Applications</div>
-  </div>
+  <div class="brand-logo">F</div>
+  <div><div class="brand-name">FABLE RISE</div><div class="brand-sub">MINECRAFT NETWORK</div></div>
  </div>
- <div class="home"><span>🏠</span><span>Home</span></div>
+ <div class="nav-label">MENU</div>
+ <button class="nav-btn active" onclick="page('home',this)">⌂ <span class="nav-text">Home</span></button>
+ <button class="nav-btn" onclick="page('submissions',this)">▤ <span class="nav-text">Your Submissions</span></button>
+ <div class="nav-label">MANAGEMENT</div>
+ <button class="nav-btn" onclick="loginAdmin()">⚙ <span class="nav-text">Admin Room</span></button>
+ <div class="sidebar-bottom">FABLE RISE MC<br><br>● Network Online</div>
 </aside>
 
 <main class="main">
- <section class="welcome">
-  <h1>Welcome to Fable Rise MC Application</h1>
-  <p>Choose the appropriate application and fill out the form carefully.</p>
+ <section class="page active" id="home">
+  <div class="welcome">
+   <h1>Welcome to Fable Rise MC Application</h1>
+   <p>Choose the appropriate application and fill out the form carefully.</p>
+  </div>
+  <div class="content">
+   <h2 class="heading">Available Applications</h2>
+   <div class="line"></div>
+   <p class="intro">Choose from the forms below to get started.</p>
+   <div class="cards" id="cards"></div>
+  </div>
  </section>
 
- <section class="content">
-  <h2 class="heading">Available Applications</h2>
-  <div class="redline"></div>
-  <p class="intro">Choose from the forms below to get started.</p>
-  <div class="cards" id="cards"></div>
+ <section class="page content" id="submissions">
+  <h2 class="heading">Your Submissions</h2><div class="line"></div>
+  <p class="intro">Track the status of your applications.</p>
+  <div class="panel table-wrap">
+   <table><thead><tr><th>APPLICATION</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="myRows"></tbody></table>
+   <div class="empty" id="myEmpty">No applications submitted yet.</div>
+  </div>
+ </section>
+
+ <section class="page content" id="admin">
+  <h2 class="heading">Admin Room</h2><div class="line"></div>
+  <p class="intro">Review every application and accept or reject submissions.</p>
+  <div class="panel">
+   <h3 style="font-size:15px">All Applications</h3>
+   <div class="table-wrap">
+    <table><thead><tr><th>PLAYER</th><th>APPLICATION</th><th>DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody id="adminRows"></tbody></table>
+   </div>
+   <div class="empty" id="adminEmpty">No applications received yet.</div>
+  </div>
  </section>
 </main>
 
-<div class="overlay" id="overlay">
- <div class="form-box">
-  <h2 id="formTitle">Application</h2>
-  <p class="sub">Fable Rise MC — Please answer all questions honestly and carefully.</p>
-  <form id="appForm">
-   <div id="fields"></div>
+<div class="overlay" id="formOverlay">
+ <div class="modal">
+  <h2 id="formTitle"></h2>
+  <p>Fable Rise MC — Complete all required fields.</p>
+  <form id="appForm"><div id="fields"></div>
    <div class="actions">
-    <button class="submit" type="submit">Submit Application</button>
-    <button class="cancel" type="button" onclick="closeForm()">Cancel</button>
+    <button class="primary" type="submit">SUBMIT APPLICATION</button>
+    <button class="secondary" type="button" onclick="closeForm()">CANCEL</button>
    </div>
   </form>
  </div>
 </div>
 
+<div class="overlay" id="loginOverlay">
+ <div class="modal" style="max-width:390px">
+  <h2>Admin Login</h2>
+  <p>Enter your administrator password.</p>
+  <input type="password" id="password" placeholder="Admin password">
+  <div class="actions">
+   <button class="primary" onclick="checkPassword()">LOGIN</button>
+   <button class="secondary" onclick="hideLogin()">CANCEL</button>
+  </div>
+  <p id="loginError"></p>
+ </div>
+</div>
+
+<div class="overlay" id="viewOverlay">
+ <div class="modal">
+  <h2 id="viewTitle">Application Details</h2>
+  <div id="viewContent"></div>
+  <button class="secondary" onclick="closeView()">CLOSE</button>
+ </div>
+</div>
+
 <script>
+// ضع رابط Make الجديد هنا إذا كنت تستخدمه
 const MAKE_WEBHOOK_URL="PUT_YOUR_NEW_MAKE_WEBHOOK_URL_HERE";
 
+// غيّر كلمة المرور قبل نشر الموقع
+const ADMIN_PASSWORD="CHANGE_THIS_PASSWORD";
+
+const KEY="fable_rise_all_applications";
 const apps={
  "Staff Application":{
-  icon:"▤",open:true,
-  description:"Welcome to the Fable Rise Staff Application! Please fill out the form honestly and carefully. Our Staff Management team will review your application and contact you via Discord if accepted.",
+  icon:"♜",open:true,
+  desc:"Welcome to the Fable Rise Staff Application! Our Staff Management team will review your application.",
   questions:[
    "Whats ur ign (in Game name ) ? ما هو اسمك في اللعبه ؟",
    "Whats ur age ? ما عمرك",
@@ -162,16 +189,12 @@ const apps={
  },
  "Media Application":{
   icon:"▤",open:false,
-  description:"Apply to become a content creator for Fable Rise MC. Share your channel, platforms, audience and content portfolio.",
-  questions:[
-   "whats your in game name ?",
-   "whats your discord name ?",
-   "send video link here"
-  ]
+  desc:"Apply to become a content creator for Fable Rise MC.",
+  questions:["whats your in game name ?","whats your discord name ?","send video link here"]
  },
  "Builder / Developer Application":{
   icon:"⚙",open:true,
-  description:"Join the Fable Rise Development Team. Share your programming skills, Minecraft server experience, technical knowledge and previous projects.",
+  desc:"Join the Fable Rise Development Team and share your technical skills.",
   questions:[
    "What is your Discord username?",
    "What is your Minecraft username?",
@@ -186,49 +209,61 @@ const apps={
 };
 
 let selected="";
-function render(){
+function getData(){
+ try{return JSON.parse(localStorage.getItem(KEY))||[]}
+ catch(e){return []}
+}
+function saveData(data){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="admin")renderAdmin();
+ if(id==="submissions")renderMine();
+}
+function renderCards(){
  document.getElementById("cards").innerHTML=Object.entries(apps).map(([name,a])=>`
-  <article class="card">
-   <div class="card-icon">${a.icon}</div>
-   <h2>${name}</h2>
-   <p>${a.description}</p>
-   <button ${a.open?"":"disabled"} onclick="openForm('${name}')">
-    ${a.open?"Apply Now":"Applications Closed"}
-   </button>
-   <div class="status ${a.open?"":"closed"}">${a.open?"● OPEN":"● CLOSED"}</div>
-  </article>
- `).join("");
+ <article class="card">
+  <div class="card-icon">${a.icon}</div>
+  <h2>${esc(name)}</h2>
+  <p>${esc(a.desc)}</p>
+  <button ${a.open?"":"disabled"} onclick="openForm('${name}')">${a.open?"APPLY NOW":"APPLICATIONS CLOSED"}</button>
+  <div class="status ${a.open?"":"closed"}">${a.open?"● OPEN":"● CLOSED"}</div>
+ </article>`).join("");
 }
 function openForm(name){
  selected=name;
  const a=apps[name];
  document.getElementById("formTitle").textContent=name;
  document.getElementById("fields").innerHTML=a.questions.map((q,i)=>`
-  <div class="field">
-   <label>${i+1}. ${q}</label>
-   <textarea name="answer${i}" placeholder="Write your answer..." ${(a.optional||[]).includes(i)?"":"required"}></textarea>
-  </div>
- `).join("");
+ <div class="field">
+  <label>${i+1}. ${esc(q)}</label>
+  <textarea name="answer${i}" placeholder="Write your answer..." ${(a.optional||[]).includes(i)?"":"required"}></textarea>
+ </div>`).join("");
  document.getElementById("appForm").reset();
- document.getElementById("overlay").classList.add("show");
+ document.getElementById("formOverlay").classList.add("show");
 }
-function closeForm(){
- document.getElementById("overlay").classList.remove("show");
-}
+function closeForm(){document.getElementById("formOverlay").classList.remove("show")}
+
 document.getElementById("appForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const data=new FormData(e.target);
- const answers=apps[selected].questions.map((q,i)=>({
-  question:q,answer:(data.get("answer"+i)||"").toString()
- }));
+ const fd=new FormData(e.target);
+ const answers=apps[selected].questions.map((q,i)=>({question:q,answer:String(fd.get("answer"+i)||"")}));
  const submission={
+  id:Date.now(),
+  player:answers[0].answer||"Unknown",
   application:selected,
-  date:new Date().toISOString(),
+  date:new Date().toLocaleString(),
+  status:"PENDING",
   answers
  };
- const saved=JSON.parse(localStorage.getItem("fable_applications")||"[]");
- saved.push(submission);
- localStorage.setItem("fable_applications",JSON.stringify(saved));
+ const all=getData();
+ all.unshift(submission);
+ saveData(all);
 
  if(MAKE_WEBHOOK_URL.startsWith("https://")){
   try{
@@ -240,9 +275,74 @@ document.getElementById("appForm").addEventListener("submit",async e=>{
   }catch(err){console.error(err)}
  }
  closeForm();
- alert("Your application has been submitted!");
+ alert("Application submitted successfully!");
+ page("submissions");
+ document.querySelectorAll(".nav-btn")[1].classList.add("active");
 });
-render();
+
+function badge(status){
+ const cls=status==="ACCEPTED"?"accepted":status==="REJECTED"?"rejected":"pending";
+ return `<span class="pill ${cls}">${esc(status)}</span>`;
+}
+function renderMine(){
+ const data=getData();
+ document.getElementById("myEmpty").style.display=data.length?"none":"block";
+ document.getElementById("myRows").innerHTML=data.map(s=>`
+ <tr><td>${esc(s.application)}</td><td>${esc(s.date)}</td><td>${badge(s.status)}</td></tr>
+ `).join("");
+}
+function renderAdmin(){
+ const data=getData();
+ document.getElementById("adminEmpty").style.display=data.length?"none":"block";
+ document.getElementById("adminRows").innerHTML=data.map(s=>`
+ <tr>
+  <td>${esc(s.player)}</td>
+  <td>${esc(s.application)}</td>
+  <td>${esc(s.date)}</td>
+  <td>${badge(s.status)}</td>
+  <td><div class="admin-actions">
+   <button class="view" onclick="viewApp(${s.id})">VIEW</button>
+   <button class="accept" onclick="review(${s.id},'ACCEPTED')">ACCEPT</button>
+   <button class="reject" onclick="review(${s.id},'REJECTED')">REJECT</button>
+  </div></td>
+ </tr>`).join("");
+}
+function review(id,status){
+ const data=getData();
+ const item=data.find(s=>s.id===id);
+ if(!item)return;
+ item.status=status;
+ saveData(data);
+ renderAdmin();
+}
+function viewApp(id){
+ const s=getData().find(x=>x.id===id);
+ if(!s)return;
+ document.getElementById("viewTitle").textContent=s.player+" — "+s.application;
+ document.getElementById("viewContent").innerHTML=s.answers.map((a,i)=>`
+ <div class="field"><label>${i+1}. ${esc(a.question)}</label>
+ <p>${esc(a.answer)||"No answer"}</p></div>`).join("");
+ document.getElementById("viewOverlay").classList.add("show");
+}
+function closeView(){document.getElementById("viewOverlay").classList.remove("show")}
+function loginAdmin(){
+ document.getElementById("password").value="";
+ document.getElementById("loginError").textContent="";
+ document.getElementById("loginOverlay").classList.add("show");
+}
+function hideLogin(){document.getElementById("loginOverlay").classList.remove("show")}
+function checkPassword(){
+ if(document.getElementById("password").value===ADMIN_PASSWORD){
+  hideLogin();
+  page("admin");
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".nav-btn")[2].classList.add("active");
+ }else{
+  document.getElementById("loginError").textContent="Incorrect password.";
+ }
+}
+renderCards();
+renderMine();
 </script>
 </body>
 </html>
