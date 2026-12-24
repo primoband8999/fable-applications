@@ -274,7 +274,7 @@ form.addEventListener("submit",async function(e){
 
 function openAdmin(){
  const password=document.getElementById("adminPassword").value;
- if(password!==ADMIN_PASSWORD){
+ if(password.trim()!==ADMIN_PASSWORD.trim()){
   alert("Wrong password!");
   return;
  }
