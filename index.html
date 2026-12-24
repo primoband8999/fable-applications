@@ -332,7 +332,7 @@ function loginAdmin(){
 }
 function hideLogin(){document.getElementById("loginOverlay").classList.remove("show")}
 function checkPassword(){
- if(document.getElementById("password").value===ADMIN_PASSWORD){
+ if(document.getElementById("password").value.trim().toLowerCase()===ADMIN_PASSWORD.trim().toLowerCase()){
   hideLogin();
   page("admin");
   document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
