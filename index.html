@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,15 +70,42 @@ tr:last-child td{border-bottom:0}
 .modal h2{color:#c3a3ff;margin-top:0}
 .modal p{font-size:12px;line-height:1.8;color:#c7bdcf;white-space:pre-wrap}
 .modal input{width:100%;padding:12px;margin:12px 0;background:#0b0910;border:1px solid #493d58;border-radius:8px;color:white}
+
+#discordGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,#281942,#08070d 65%)}
+#discordGate.hidden{display:none}
+.discord-card{width:100%;max-width:440px;text-align:center;padding:38px 30px;background:#17131f;border:1px solid #49316c;border-radius:18px;box-shadow:0 20px 70px #0009}
+.discord-mark{width:58px;height:58px;margin:0 auto 18px;border-radius:16px;display:grid;place-items:center;background:#5865f2;font-size:29px;font-weight:900}
+.discord-card h1{color:#c3a3ff;font-size:23px;margin:0 0 10px}
+.discord-card p{font-size:12px;line-height:1.8;color:#bdb2c9;margin:0 0 22px}
+.discord-login{width:100%;border:0;border-radius:9px;background:#5865f2;color:white;padding:14px;font-weight:800;cursor:pointer}
+.discord-login:hover{background:#4752c4}
+#discordStatus{font-size:11px;color:#f2c879;margin-top:14px;min-height:18px}
+.account-chip{font-size:11px;color:#c7b4e5;padding:9px 12px;border:1px solid var(--border);border-radius:8px;margin-top:14px}
+
 @media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
-.sidebar{width:68px;padding:12px 8px}.brand{justify-content:center}.brand-name,.brand-sub,.nav-label,.nav-text,.sidebar-bottom{display:none}
-.nav-btn{justify-content:center;padding:14px 5px}.main{margin-left:68px;padding:22px 13px}
-.cards{grid-template-columns:1fr}.welcome{padding:23px 18px}.welcome h1{font-size:22px}
+.sidebar{width:68px;padding:12px 8px}
+.brand{justify-content:center}
+.brand-name,.brand-sub,.nav-label,.nav-text,.sidebar-bottom{display:none}
+.nav-btn{justify-content:center;padding:14px 5px}
+.main{margin-left:68px;padding:22px 13px}
+.cards{grid-template-columns:1fr}
+.welcome{padding:23px 18px}
+.welcome h1{font-size:22px}
 }
 </style>
 </head>
 <body>
+
+<div id="discordGate">
+ <div class="discord-card">
+  <div class="discord-mark">F</div>
+  <h1>FABLE RISE MC</h1>
+  <p>Sign in with Discord to access applications and your submissions.</p>
+  <button class="discord-login" id="discordLoginButton" onclick="loginWithDiscord()">LOGIN WITH DISCORD</button>
+  <div id="discordStatus"></div>
+ </div>
+</div>
 
 <aside class="sidebar">
  <div class="brand">
@@ -91,7 +117,7 @@ tr:last-child td{border-bottom:0}
  <button class="nav-btn" onclick="page('submissions',this)">▤ <span class="nav-text">Your Submissions</span></button>
  <div class="nav-label">MANAGEMENT</div>
  <button class="nav-btn" onclick="loginAdmin()">⚙ <span class="nav-text">Admin Room</span></button>
- <div class="sidebar-bottom">FABLE RISE MC<br><br>● Network Online</div>
+ <div class="sidebar-bottom">FABLE RISE MC<br><br>● Network Online<br><br><button class="secondary" onclick="logoutDiscord()">LOG OUT</button></div>
 </aside>
 
 <main class="main">
@@ -166,13 +192,180 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <script>
+// Discord OAuth2 — Public Client + PKCE
+// لا تضع Client Secret أو Bot Token في هذا الملف.
+const DISCORD_CLIENT_ID = "1584226721714933793";
+const DISCORD_REDIRECT_URI = "https://primoband8999.github.io/fable-applications/";
+const DISCORD_API = "https://discord.com/api/v10";
+
+function base64Url(bytes){
+ return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+
+function randomVerifier(){
+ const bytes=new Uint8Array(32);
+ crypto.getRandomValues(bytes);
+ return base64Url(bytes);
+}
+
+async function loginWithDiscord(){
+ try{
+  const verifier=randomVerifier();
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
+  const challenge=base64Url(digest);
+  const state=randomVerifier();
+
+  sessionStorage.setItem("fable_discord_verifier",verifier);
+  sessionStorage.setItem("fable_discord_state",state);
+
+  const params=new URLSearchParams({
+   client_id:DISCORD_CLIENT_ID,
+   response_type:"code",
+   redirect_uri:DISCORD_REDIRECT_URI,
+   scope:"identify",
+   state:state,
+   code_challenge:challenge,
+   code_challenge_method:"S256"
+  });
+
+  location.href="https://discord.com/oauth2/authorize?"+params.toString();
+ }catch(err){
+  document.getElementById("discordStatus").textContent="Could not start Discord login. Use a modern browser and HTTPS.";
+ }
+}
+
+async function handleDiscordCallback(){
+ const params=new URLSearchParams(location.search);
+ const code=params.get("code");
+ if(!code)return false;
+
+ const status=document.getElementById("discordStatus");
+ const state=params.get("state");
+ const savedState=sessionStorage.getItem("fable_discord_state");
+ const verifier=sessionStorage.getItem("fable_discord_verifier");
+
+ if(params.get("error")){
+  status.textContent="Discord login was cancelled.";
+  history.replaceState({},document.title,location.pathname);
+  return true;
+ }
+
+ if(params.get("iss")!=="https://discord.com" || !state || state!==savedState || !verifier){
+  status.textContent="Login verification failed. Please try again.";
+  history.replaceState({},document.title,location.pathname);
+  return true;
+ }
+
+ status.textContent="Connecting to Discord...";
+
+ try{
+  const body=new URLSearchParams({
+   client_id:DISCORD_CLIENT_ID,
+   grant_type:"authorization_code",
+   code:code,
+   redirect_uri:DISCORD_REDIRECT_URI,
+   code_verifier:verifier
+  });
+
+  const tokenResponse=await fetch(DISCORD_API+"/oauth2/token",{
+   method:"POST",
+   headers:{"Content-Type":"application/x-www-form-urlencoded"},
+   body:body.toString()
+  });
+
+  const tokenData=await tokenResponse.json();
+
+  if(!tokenResponse.ok || !tokenData.access_token){
+   throw new Error(tokenData.error_description||tokenData.error||"Token exchange failed");
+  }
+
+  const userResponse=await fetch(DISCORD_API+"/users/@me",{
+   headers:{Authorization:"Bearer "+tokenData.access_token}
+  });
+
+  const user=await userResponse.json();
+
+  if(!userResponse.ok || !user.id){
+   throw new Error("Could not retrieve Discord profile");
+  }
+
+  const profile={
+   id:user.id,
+   username:user.username,
+   global_name:user.global_name||user.username
+  };
+
+  sessionStorage.setItem("fable_discord_profile",JSON.stringify(profile));
+  sessionStorage.setItem("fable_discord_access_token",tokenData.access_token);
+  sessionStorage.setItem("fable_discord_expires",String(Date.now()+(tokenData.expires_in||604800)*1000));
+
+  sessionStorage.removeItem("fable_discord_verifier");
+  sessionStorage.removeItem("fable_discord_state");
+
+  history.replaceState({},document.title,location.pathname);
+  showDiscordApp(profile);
+
+ }catch(err){
+  console.error(err);
+  status.textContent="Discord login failed. Check Public Client and Redirect URI, then try again.";
+  history.replaceState({},document.title,location.pathname);
+ }
+
+ return true;
+}
+
+function showDiscordApp(profile){
+ document.getElementById("discordGate").classList.add("hidden");
+
+ const sidebar=document.querySelector(".sidebar");
+
+ if(sidebar && !document.getElementById("discordAccountChip")){
+  const chip=document.createElement("div");
+  chip.className="account-chip";
+  chip.id="discordAccountChip";
+  chip.textContent="Discord: "+profile.global_name;
+
+  const brand=sidebar.querySelector(".brand");
+  if(brand)brand.insertAdjacentElement("afterend",chip);
+ }
+}
+
+function logoutDiscord(){
+ sessionStorage.removeItem("fable_discord_profile");
+ sessionStorage.removeItem("fable_discord_access_token");
+ sessionStorage.removeItem("fable_discord_expires");
+ location.reload();
+}
+
+async function initDiscordLogin(){
+ const didHandle=await handleDiscordCallback();
+ if(didHandle)return;
+
+ const profileText=sessionStorage.getItem("fable_discord_profile");
+ const token=sessionStorage.getItem("fable_discord_access_token");
+ const expires=Number(sessionStorage.getItem("fable_discord_expires")||0);
+
+ if(profileText && token && expires>Date.now()){
+  try{
+   showDiscordApp(JSON.parse(profileText));
+   return;
+  }catch(e){}
+ }
+
+ sessionStorage.removeItem("fable_discord_profile");
+ sessionStorage.removeItem("fable_discord_access_token");
+ document.getElementById("discordGate").classList.remove("hidden");
+}
+
 // ضع رابط Make الجديد هنا إذا كنت تستخدمه
 const MAKE_WEBHOOK_URL="PUT_YOUR_NEW_MAKE_WEBHOOK_URL_HERE";
 
-// غيّر كلمة المرور قبل نشر الموقع
+// كلمة مرور لوحة الإدارة الحالية
 const ADMIN_PASSWORD="Elbahnasawi";
 
 const KEY="fable_rise_all_applications";
+
 const apps={
  "Staff Application":{
   icon:"♜",open:true,
@@ -190,7 +383,11 @@ const apps={
  "Media Application":{
   icon:"▤",open:false,
   desc:"Apply to become a content creator for Fable Rise MC.",
-  questions:["whats your in game name ?","whats your discord name ?","send video link here"]
+  questions:[
+   "whats your in game name ?",
+   "whats your discord name ?",
+   "send video link here"
+  ]
  },
  "Builder / Developer Application":{
   icon:"⚙",open:true,
@@ -209,22 +406,33 @@ const apps={
 };
 
 let selected="";
+
 function getData(){
  try{return JSON.parse(localStorage.getItem(KEY))||[]}
  catch(e){return []}
 }
-function saveData(data){localStorage.setItem(KEY,JSON.stringify(data))}
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function saveData(data){
+ localStorage.setItem(KEY,JSON.stringify(data));
 }
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
 function page(id,btn){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
+
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
+
  if(id==="admin")renderAdmin();
  if(id==="submissions")renderMine();
 }
+
 function renderCards(){
  document.getElementById("cards").innerHTML=Object.entries(apps).map(([name,a])=>`
  <article class="card">
@@ -235,32 +443,59 @@ function renderCards(){
   <div class="status ${a.open?"":"closed"}">${a.open?"● OPEN":"● CLOSED"}</div>
  </article>`).join("");
 }
+
 function openForm(name){
+ if(!sessionStorage.getItem("fable_discord_profile")){
+  alert("Please login with Discord first.");
+  return;
+ }
+
  selected=name;
  const a=apps[name];
+
  document.getElementById("formTitle").textContent=name;
+
  document.getElementById("fields").innerHTML=a.questions.map((q,i)=>`
  <div class="field">
   <label>${i+1}. ${esc(q)}</label>
   <textarea name="answer${i}" placeholder="Write your answer..." ${(a.optional||[]).includes(i)?"":"required"}></textarea>
  </div>`).join("");
+
  document.getElementById("appForm").reset();
  document.getElementById("formOverlay").classList.add("show");
 }
-function closeForm(){document.getElementById("formOverlay").classList.remove("show")}
+
+function closeForm(){
+ document.getElementById("formOverlay").classList.remove("show");
+}
 
 document.getElementById("appForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
+ const profile=JSON.parse(sessionStorage.getItem("fable_discord_profile")||"{}");
+ if(!profile.id){
+  alert("Please login with Discord first.");
+  return;
+ }
+
  const fd=new FormData(e.target);
- const answers=apps[selected].questions.map((q,i)=>({question:q,answer:String(fd.get("answer"+i)||"")}));
+
+ const answers=apps[selected].questions.map((q,i)=>({
+  question:q,
+  answer:String(fd.get("answer"+i)||"")
+ }));
+
  const submission={
   id:Date.now(),
   player:answers[0].answer||"Unknown",
+  discordUsername:profile.username||"Unknown",
+  discordId:profile.id||"",
   application:selected,
   date:new Date().toLocaleString(),
   status:"PENDING",
   answers
  };
+
  const all=getData();
  all.unshift(submission);
  saveData(all);
@@ -272,8 +507,11 @@ document.getElementById("appForm").addEventListener("submit",async e=>{
     headers:{"Content-Type":"text/plain;charset=UTF-8"},
     body:JSON.stringify(submission)
    });
-  }catch(err){console.error(err)}
+  }catch(err){
+   console.error(err);
+  }
  }
+
  closeForm();
  alert("Application submitted successfully!");
  page("submissions");
@@ -284,65 +522,102 @@ function badge(status){
  const cls=status==="ACCEPTED"?"accepted":status==="REJECTED"?"rejected":"pending";
  return `<span class="pill ${cls}">${esc(status)}</span>`;
 }
+
 function renderMine(){
  const data=getData();
- document.getElementById("myEmpty").style.display=data.length?"none":"block";
- document.getElementById("myRows").innerHTML=data.map(s=>`
- <tr><td>${esc(s.application)}</td><td>${esc(s.date)}</td><td>${badge(s.status)}</td></tr>
- `).join("");
-}
-function renderAdmin(){
- const data=getData();
- document.getElementById("adminEmpty").style.display=data.length?"none":"block";
- document.getElementById("adminRows").innerHTML=data.map(s=>`
+ const profile=JSON.parse(sessionStorage.getItem("fable_discord_profile")||"{}");
+ const mine=data.filter(s=>s.discordId===profile.id);
+
+ document.getElementById("myEmpty").style.display=mine.length?"none":"block";
+
+ document.getElementById("myRows").innerHTML=mine.map(s=>`
  <tr>
-  <td>${esc(s.player)}</td>
   <td>${esc(s.application)}</td>
   <td>${esc(s.date)}</td>
   <td>${badge(s.status)}</td>
-  <td><div class="admin-actions">
-   <button class="view" onclick="viewApp(${s.id})">VIEW</button>
-   <button class="accept" onclick="review(${s.id},'ACCEPTED')">ACCEPT</button>
-   <button class="reject" onclick="review(${s.id},'REJECTED')">REJECT</button>
-  </div></td>
+ </tr>
+ `).join("");
+}
+
+function renderAdmin(){
+ const data=getData();
+
+ document.getElementById("adminEmpty").style.display=data.length?"none":"block";
+
+ document.getElementById("adminRows").innerHTML=data.map(s=>`
+ <tr>
+  <td>${esc(s.player)}<br><small>${esc(s.discordUsername||"")}</small></td>
+  <td>${esc(s.application)}</td>
+  <td>${esc(s.date)}</td>
+  <td>${badge(s.status)}</td>
+  <td>
+   <div class="admin-actions">
+    <button class="view" onclick="viewApp(${s.id})">VIEW</button>
+    <button class="accept" onclick="review(${s.id},'ACCEPTED')">ACCEPT</button>
+    <button class="reject" onclick="review(${s.id},'REJECTED')">REJECT</button>
+   </div>
+  </td>
  </tr>`).join("");
 }
+
 function review(id,status){
  const data=getData();
  const item=data.find(s=>s.id===id);
+
  if(!item)return;
+
  item.status=status;
  saveData(data);
  renderAdmin();
 }
+
 function viewApp(id){
  const s=getData().find(x=>x.id===id);
  if(!s)return;
+
  document.getElementById("viewTitle").textContent=s.player+" — "+s.application;
- document.getElementById("viewContent").innerHTML=s.answers.map((a,i)=>`
- <div class="field"><label>${i+1}. ${esc(a.question)}</label>
- <p>${esc(a.answer)||"No answer"}</p></div>`).join("");
+
+ document.getElementById("viewContent").innerHTML=`
+ <div class="field"><label>Discord Username</label><p>${esc(s.discordUsername||"Unknown")}</p></div>
+ <div class="field"><label>Discord ID</label><p>${esc(s.discordId||"Unknown")}</p></div>
+ `+s.answers.map((a,i)=>`
+ <div class="field">
+  <label>${i+1}. ${esc(a.question)}</label>
+  <p>${esc(a.answer)||"No answer"}</p>
+ </div>`).join("");
+
  document.getElementById("viewOverlay").classList.add("show");
 }
-function closeView(){document.getElementById("viewOverlay").classList.remove("show")}
+
+function closeView(){
+ document.getElementById("viewOverlay").classList.remove("show");
+}
+
 function loginAdmin(){
  document.getElementById("password").value="";
  document.getElementById("loginError").textContent="";
  document.getElementById("loginOverlay").classList.add("show");
 }
-function hideLogin(){document.getElementById("loginOverlay").classList.remove("show")}
+
+function hideLogin(){
+ document.getElementById("loginOverlay").classList.remove("show");
+}
+
 function checkPassword(){
- if(document.getElementById("password").value.trim().toLowerCase()===ADMIN_PASSWORD.trim().toLowerCase()){
+ if(document.getElementById("password").value.trim()===ADMIN_PASSWORD){
   hideLogin();
   page("admin");
+
   document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
   document.querySelectorAll(".nav-btn")[2].classList.add("active");
  }else{
   document.getElementById("loginError").textContent="Incorrect password.";
  }
 }
+
 renderCards();
 renderMine();
+initDiscordLogin();
 </script>
 </body>
 </html>
