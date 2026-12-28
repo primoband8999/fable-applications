@@ -19,7 +19,7 @@ body[dir="rtl"] .sidebar{inset:0 0 0 auto;border:0;border-left:1px solid var(--b
 .brand-name{font-weight:800;font-size:17px}
 .brand-sub{font-size:10px;color:#91869e;margin-top:5px}
 .nav-label{font-size:10px;color:#786d85;letter-spacing:1.5px;margin:20px 10px 10px}
-.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-radius:9px;background:transparent;color:#a59caf;text-align:left;font-size:12px;font-weight:600;margin:4px 0}
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-radius:9px;background:transparent;color:#a59caf;text-align:left;font-size:12px;font-weight:600;margin:4px 0;cursor:pointer}
 body[dir="rtl"] .nav-btn{text-align:right}
 .nav-btn:hover,.nav-btn.active{background:#39245c;color:#fff}
 .nav-btn.active{box-shadow:inset 3px 0 var(--purple)}
@@ -48,7 +48,6 @@ body[dir="rtl"] .language-menu{right:auto;left:0}
 .language-option{width:100%;padding:10px;border:0;background:transparent;color:#ddd3e9;text-align:left;border-radius:7px;display:flex;justify-content:space-between;cursor:pointer}
 body[dir="rtl"] .language-option{text-align:right}
 .language-option:hover,.language-option.selected{background:#39245c;color:white}
-.check{color:#75e2a7}
 .welcome{max-width:1000px;margin:0 auto 40px;padding:32px;border:1px solid #49316c;border-radius:20px;background:linear-gradient(110deg,#281942,#171020 80%)}
 .welcome h1{margin:0 0 12px;color:#c3a3ff;font-size:28px}
 .welcome p{font-size:12px;color:#c4b8d4;line-height:1.8;margin:0}
@@ -82,8 +81,6 @@ tr:last-child td{border-bottom:0}
 .field textarea{width:100%;min-height:85px;background:#0e0b13;color:white;border:1px solid #40354d;border-radius:8px;padding:12px;font:12px Inter;outline:none}
 body[dir="rtl"] .field textarea{font-family:Cairo,Arial,sans-serif}
 .field textarea:focus{border-color:var(--purple)}
-.form-box{max-width:680px}
-.form-box h2{color:#c3a3ff;margin-top:0}
 .actions{display:flex;gap:10px;margin-top:20px}
 .secondary{background:#35303d;color:white;border:1px solid #4a4053;border-radius:8px;padding:11px 15px;font-size:11px;cursor:pointer}
 .pill{display:inline-block;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:800}
@@ -100,7 +97,6 @@ body[dir="rtl"] .field textarea{font-family:Cairo,Arial,sans-serif}
 .modal{width:100%;max-width:680px;max-height:90vh;overflow:auto;background:#17131f;border:1px solid #49316c;border-radius:15px;padding:25px}
 .modal h2{color:#c3a3ff;margin-top:0}
 .modal p{font-size:12px;line-height:1.8;color:#c7bdcf;white-space:pre-wrap}
-.modal input{width:100%;padding:12px;margin:12px 0;background:#0b0910;border:1px solid #493d58;border-radius:8px;color:white}
 #discordGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,#281942,#08070d 65%)}
 #discordGate.hidden{display:none}
 .discord-card{width:100%;max-width:440px;text-align:center;padding:38px 30px;background:#17131f;border:1px solid #49316c;border-radius:18px;box-shadow:0 20px 70px #0009}
@@ -108,7 +104,6 @@ body[dir="rtl"] .field textarea{font-family:Cairo,Arial,sans-serif}
 .discord-card h1{color:#c3a3ff;font-size:23px;margin:0 0 10px}
 .discord-card p{font-size:12px;line-height:1.8;color:#bdb2c9;margin:0 0 22px}
 .discord-login{width:100%;border:0;border-radius:9px;background:#5865f2;color:white;padding:14px;font-weight:800;cursor:pointer}
-.discord-login:hover{background:#4752c4}
 #discordStatus{font-size:11px;color:#f2c879;margin-top:14px;min-height:18px}
 @media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
@@ -228,19 +223,6 @@ body[dir="rtl"] .main{margin-left:0;margin-right:68px}
  </div>
 </div>
 
-<div class="overlay" id="loginOverlay">
- <div class="modal" style="max-width:390px">
-  <h2 data-i18n="adminLogin">Admin Login</h2>
-  <p data-i18n="passwordIntro">Enter your administrator password.</p>
-  <input type="password" id="password" placeholder="Admin password">
-  <div class="actions">
-   <button class="primary" onclick="checkPassword()" data-i18n="login">LOGIN</button>
-   <button class="secondary" onclick="hideLogin()" data-i18n="cancel">CANCEL</button>
-  </div>
-  <p id="loginError"></p>
- </div>
-</div>
-
 <div class="overlay" id="viewOverlay">
  <div class="modal">
   <h2 id="viewTitle">Application Details</h2>
@@ -253,9 +235,8 @@ body[dir="rtl"] .main{margin-left:0;margin-right:68px}
 const DISCORD_CLIENT_ID="1584226721714933793";
 const DISCORD_REDIRECT_URI="https://primoband8999.github.io/fable-applications/";
 const DISCORD_API="https://discord.com/api/v10";
-const MAKE_WEBHOOK_URL="PUT_YOUR_NEW_MAKE_WEBHOOK_URL_HERE";
-const ADMIN_PASSWORD="Elbahnasawi";
-const KEY="fable_rise_all_applications";
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbw0k1gQc3i3_gvXgiC0r_Ez0wEJ1CpCFmhlpFK-2uoIYcpvXspX0nouGblKvVzGZy2N/exec";
+let applicationsCache=[];
 
 const translations={
  en:{
@@ -267,14 +248,13 @@ const translations={
   noApplications:"No applications submitted yet.",reviewIntro:"Review every application and accept or reject submissions.",
   allApplications:"All Applications",player:"PLAYER",actions:"ACTIONS",noReceived:"No applications received yet.",
   formIntro:"Fable Rise MC — Complete all required fields.",submit:"SUBMIT APPLICATION",cancel:"CANCEL",
-  adminLogin:"Admin Login",passwordIntro:"Enter your administrator password.",login:"LOGIN",close:"CLOSE",
-  apply:"APPLY NOW",closed:"APPLICATIONS CLOSED",open:"● OPEN",closedStatus:"● CLOSED",
+  close:"CLOSE",apply:"APPLY NOW",closed:"APPLICATIONS CLOSED",open:"● OPEN",closedStatus:"● CLOSED",
   pending:"PENDING",accepted:"ACCEPTED",rejected:"REJECTED",view:"VIEW",accept:"ACCEPT",reject:"REJECT",
   loginDescription:"Sign in with Discord to access applications and your submissions.",
   loginButton:"LOGIN WITH DISCORD",language:"🌐 Language",
   noAnswer:"No answer",discordUsername:"Discord Username",discordId:"Discord ID",
   success:"Application submitted successfully!",loginFirst:"Please login with Discord first.",
-  wrongPassword:"Incorrect password.",writeAnswer:"Write your answer...",
+  writeAnswer:"Write your answer...",
   staffTitle:"Staff Application",staffDesc:"Apply to join the Fable Rise MC staff team.",
   mediaTitle:"Media Application",mediaDesc:"Apply to become a content creator for Fable Rise MC.",
   devTitle:"Builder / Developer Application",devDesc:"Join the Fable Rise Development Team.",
@@ -313,14 +293,13 @@ const translations={
   noApplications:"لم تقم بإرسال أي تقديم حتى الآن.",reviewIntro:"راجع التقديمات واقبلها أو ارفضها.",
   allApplications:"كل التقديمات",player:"اللاعب",actions:"الإجراءات",noReceived:"لا توجد تقديمات حتى الآن.",
   formIntro:"Fable Rise MC — أكمل جميع الحقول المطلوبة.",submit:"إرسال التقديم",cancel:"إلغاء",
-  adminLogin:"دخول الإدارة",passwordIntro:"أدخل كلمة مرور الإدارة.",login:"دخول",close:"إغلاق",
-  apply:"قدّم الآن",closed:"التقديم مغلق",open:"● مفتوح",closedStatus:"● مغلق",
+  close:"إغلاق",apply:"قدّم الآن",closed:"التقديم مغلق",open:"● مفتوح",closedStatus:"● مغلق",
   pending:"قيد المراجعة",accepted:"مقبول",rejected:"مرفوض",view:"عرض",accept:"قبول",reject:"رفض",
   loginDescription:"سجّل الدخول باستخدام Discord للوصول إلى التقديمات الخاصة بك.",
   loginButton:"تسجيل الدخول عبر Discord",language:"🌐 اللغة",
   noAnswer:"لا توجد إجابة",discordUsername:"اسم مستخدم Discord",discordId:"معرّف Discord",
   success:"تم إرسال التقديم بنجاح!",loginFirst:"سجّل الدخول باستخدام Discord أولاً.",
-  wrongPassword:"كلمة المرور غير صحيحة.",writeAnswer:"اكتب إجابتك هنا...",
+  writeAnswer:"اكتب إجابتك هنا...",
   staffTitle:"تقديم فريق العمل",staffDesc:"قدّم للانضمام إلى فريق عمل Fable Rise MC.",
   mediaTitle:"تقديم صانع محتوى",mediaDesc:"قدّم لتصبح صانع محتوى لسيرفر Fable Rise MC.",
   devTitle:"تقديم المطورين والبنائين",devDesc:"انضم إلى فريق تطوير Fable Rise.",
@@ -373,19 +352,16 @@ function setLanguage(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.body.dir=lang==="ar"?"rtl":"ltr";
-
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.getAttribute("data-i18n");
   el.textContent=t(key);
  });
-
  document.getElementById("languageButton").textContent=t("language");
  document.getElementById("loginDescription").textContent=t("loginDescription");
  document.getElementById("discordLoginButton").textContent=t("loginButton");
  document.getElementById("checkEn").textContent=lang==="en"?"✓":"";
  document.getElementById("checkAr").textContent=lang==="ar"?"✓":"";
  document.querySelectorAll(".language-option").forEach((el,i)=>el.classList.toggle("selected",(i===0&&lang==="en")||(i===1&&lang==="ar")));
-
  renderCards();
  renderMine();
  if(document.getElementById("admin").classList.contains("active"))renderAdmin();
@@ -415,10 +391,8 @@ async function loginWithDiscord(){
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
   const challenge=base64Url(digest);
   const state=randomVerifier();
-
   sessionStorage.setItem("fable_discord_verifier",verifier);
   sessionStorage.setItem("fable_discord_state",state);
-
   const params=new URLSearchParams({
    client_id:DISCORD_CLIENT_ID,
    response_type:"code",
@@ -428,7 +402,6 @@ async function loginWithDiscord(){
    code_challenge:challenge,
    code_challenge_method:"S256"
   });
-
   location.href="https://discord.com/oauth2/authorize?"+params.toString();
  }catch(err){
   document.getElementById("discordStatus").textContent="Could not start Discord login. Please try again.";
@@ -449,10 +422,8 @@ function saveProfile(profile){
 
 function showDiscordApp(profile){
  document.getElementById("discordGate").classList.add("hidden");
-
  const avatar=profile.avatarUrl||"https://cdn.discordapp.com/embed/avatars/0.png";
  const name=profile.global_name||profile.username||"Discord User";
-
  document.getElementById("accountAvatar").src=avatar;
  document.getElementById("menuAvatar").src=avatar;
  document.getElementById("accountName").textContent=name;
@@ -464,7 +435,6 @@ async function handleDiscordCallback(){
  const params=new URLSearchParams(location.search);
  const code=params.get("code");
  if(!code)return false;
-
  const state=params.get("state");
  const savedState=sessionStorage.getItem("fable_discord_state");
  const verifier=sessionStorage.getItem("fable_discord_verifier");
@@ -475,7 +445,6 @@ async function handleDiscordCallback(){
   history.replaceState({},document.title,location.pathname);
   return true;
  }
-
  if(!state||state!==savedState||!verifier){
   status.textContent="Login verification failed. Please try again.";
   history.replaceState({},document.title,location.pathname);
@@ -483,7 +452,6 @@ async function handleDiscordCallback(){
  }
 
  status.textContent="Connecting to Discord...";
-
  try{
   const body=new URLSearchParams({
    client_id:DISCORD_CLIENT_ID,
@@ -492,21 +460,18 @@ async function handleDiscordCallback(){
    redirect_uri:DISCORD_REDIRECT_URI,
    code_verifier:verifier
   });
-
   const tokenResponse=await fetch(DISCORD_API+"/oauth2/token",{
    method:"POST",
    headers:{"Content-Type":"application/x-www-form-urlencoded"},
    body:body.toString()
   });
   const tokenData=await tokenResponse.json();
-
   if(!tokenResponse.ok||!tokenData.access_token)throw new Error(tokenData.error_description||"Token exchange failed");
 
   const userResponse=await fetch(DISCORD_API+"/users/@me",{
    headers:{Authorization:"Bearer "+tokenData.access_token}
   });
   const user=await userResponse.json();
-
   if(!userResponse.ok||!user.id)throw new Error("Could not retrieve Discord profile");
 
   const profile={
@@ -515,53 +480,41 @@ async function handleDiscordCallback(){
    global_name:user.global_name||user.username,
    avatarUrl:avatarUrl(user)
   };
-
   saveProfile(profile);
   sessionStorage.setItem("fable_discord_access_token",tokenData.access_token);
   sessionStorage.setItem("fable_discord_expires",String(Date.now()+(tokenData.expires_in||604800)*1000));
-
-  if(tokenData.refresh_token){
-   localStorage.setItem("fable_discord_refresh_token",tokenData.refresh_token);
-  }
+  if(tokenData.refresh_token)localStorage.setItem("fable_discord_refresh_token",tokenData.refresh_token);
 
   sessionStorage.removeItem("fable_discord_verifier");
   sessionStorage.removeItem("fable_discord_state");
-
   history.replaceState({},document.title,location.pathname);
   showDiscordApp(profile);
-
  }catch(err){
   console.error(err);
   status.textContent="Discord login failed. Check your OAuth2 settings and try again.";
   history.replaceState({},document.title,location.pathname);
  }
-
  return true;
 }
 
 async function refreshDiscordSession(){
  const refreshToken=localStorage.getItem("fable_discord_refresh_token");
  if(!refreshToken)return false;
-
  try{
   const body=new URLSearchParams({
    client_id:DISCORD_CLIENT_ID,
    grant_type:"refresh_token",
    refresh_token:refreshToken
   });
-
   const response=await fetch(DISCORD_API+"/oauth2/token",{
    method:"POST",
    headers:{"Content-Type":"application/x-www-form-urlencoded"},
    body:body.toString()
   });
   const data=await response.json();
-
   if(!response.ok||!data.access_token)return false;
-
   sessionStorage.setItem("fable_discord_access_token",data.access_token);
   sessionStorage.setItem("fable_discord_expires",String(Date.now()+(data.expires_in||604800)*1000));
-
   if(data.refresh_token)localStorage.setItem("fable_discord_refresh_token",data.refresh_token);
   return true;
  }catch(e){
@@ -573,14 +526,11 @@ async function refreshDiscordSession(){
 async function initDiscordLogin(){
  const handled=await handleDiscordCallback();
  if(handled)return;
-
  let profile=null;
  try{profile=JSON.parse(localStorage.getItem("fable_discord_profile")||"null")}catch(e){}
-
  if(profile){
   let token=sessionStorage.getItem("fable_discord_access_token");
   let expires=Number(sessionStorage.getItem("fable_discord_expires")||0);
-
   if(!token||expires<Date.now()){
    const refreshed=await refreshDiscordSession();
    if(!refreshed){
@@ -588,7 +538,6 @@ async function initDiscordLogin(){
     return;
    }
   }
-
   showDiscordApp(profile);
  }else{
   document.getElementById("discordGate").classList.remove("hidden");
@@ -605,10 +554,29 @@ function logoutDiscord(){
  location.reload();
 }
 
-function getData(){
- try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}
+async function getAccessToken(){
+ let token=sessionStorage.getItem("fable_discord_access_token");
+ const expires=Number(sessionStorage.getItem("fable_discord_expires")||0);
+ if(!token||expires<Date.now()){
+  const refreshed=await refreshDiscordSession();
+  if(!refreshed)throw new Error("Discord login expired. Please sign in again.");
+  token=sessionStorage.getItem("fable_discord_access_token");
+ }
+ if(!token)throw new Error("Discord login required");
+ return token;
 }
-function saveData(data){localStorage.setItem(KEY,JSON.stringify(data))}
+
+async function apiRequest(action,extra={}){
+ const token=await getAccessToken();
+ const response=await fetch(APPS_SCRIPT_URL,{
+  method:"POST",
+  headers:{"Content-Type":"text/plain;charset=UTF-8"},
+  body:JSON.stringify({action,token,...extra})
+ });
+ const result=await response.json();
+ if(!response.ok||!result.success)throw new Error(result.error||"Server request failed");
+ return result;
+}
 
 function page(id,btn){
  if(id==="admin"&&!adminAuthenticated){loginAdmin();return}
@@ -646,7 +614,7 @@ function buildFormFields(name){
 }
 
 function openForm(name){
- if(!localStorage.getItem("fable_discord_profile")){
+ if(!localStorage.getItem("fable_discord_profile")||!sessionStorage.getItem("fable_discord_access_token")){
   alert(t("loginFirst"));
   return;
  }
@@ -659,120 +627,130 @@ function closeForm(){document.getElementById("formOverlay").classList.remove("sh
 
 document.getElementById("appForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
  const profile=JSON.parse(localStorage.getItem("fable_discord_profile")||"{}");
  if(!profile.id){alert(t("loginFirst"));return}
-
- const fd=new FormData(e.target);
- const questions=questionsFor(selected);
- const answers=questions.map((q,i)=>({question:q,answer:String(fd.get("answer"+i)||"")}));
-
- const submission={
-  id:Date.now(),
-  player:answers[0]?.answer||profile.username||"Unknown",
-  discordUsername:profile.username||"Unknown",
-  discordId:profile.id,
-  application:selected,
-  date:new Date().toLocaleString(),
-  status:"PENDING",
-  answers
- };
-
- const all=getData();
- all.unshift(submission);
- saveData(all);
-
- if(MAKE_WEBHOOK_URL.startsWith("https://")&&!MAKE_WEBHOOK_URL.includes("PUT_YOUR")){
-  try{
-   await fetch(MAKE_WEBHOOK_URL,{
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=UTF-8"},
-    body:JSON.stringify(submission)
-   });
-  }catch(err){console.error("Webhook error",err)}
+ const submitButton=e.target.querySelector('button[type="submit"]');
+ submitButton.disabled=true;
+ const oldText=submitButton.textContent;
+ submitButton.textContent=currentLanguage==="ar"?"جارٍ الإرسال...":"SUBMITTING...";
+ try{
+  const fd=new FormData(e.target);
+  const questions=questionsFor(selected);
+  const answers=questions.map((q,i)=>({question:q,answer:String(fd.get("answer"+i)||"")}));
+  const submission={
+   player:answers[0]?.answer||profile.username||"Unknown",
+   application:selected,
+   answers
+  };
+  await apiRequest("submit",{submission});
+  closeForm();
+  alert(t("success"));
+  page("submissions");
+ }catch(err){
+  console.error("Application submission failed",err);
+  alert((currentLanguage==="ar"?"تعذر إرسال التقديم: ":"Could not submit application: ")+err.message);
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent=oldText;
  }
-
- closeForm();
- alert(t("success"));
- page("submissions");
 });
 
 function badge(status){
- const cls=status==="ACCEPTED"?"accepted":status==="REJECTED"?"rejected":"pending";
- const label=status==="ACCEPTED"?t("accepted"):status==="REJECTED"?t("rejected"):t("pending");
+ const cls=(status==="ACCEPTED"||status==="APPROVED")?"accepted":status==="REJECTED"?"rejected":"pending";
+ const label=(status==="ACCEPTED"||status==="APPROVED")?t("accepted"):status==="REJECTED"?t("rejected"):t("pending");
  return `<span class="pill ${cls}">${esc(label)}</span>`;
 }
 
-function renderMine(){
- const data=getData();
+async function renderMine(){
+ const body=document.getElementById("myRows");
+ const empty=document.getElementById("myEmpty");
  const profile=JSON.parse(localStorage.getItem("fable_discord_profile")||"{}");
- const mine=data.filter(s=>s.discordId===profile.id);
- document.getElementById("myEmpty").style.display=mine.length?"none":"block";
- document.getElementById("myRows").innerHTML=mine.map(s=>`
- <tr><td>${esc(s.application)}</td><td>${esc(s.date)}</td><td>${badge(s.status)}</td></tr>
- `).join("");
+ if(!profile.id||!sessionStorage.getItem("fable_discord_access_token")){
+  body.innerHTML="";empty.style.display="block";return;
+ }
+ try{
+  const result=await apiRequest("mine");
+  const mine=result.applications||[];
+  empty.style.display=mine.length?"none":"block";
+  body.innerHTML=mine.map(s=>`
+   <tr><td>${esc(s.application)}</td><td>${esc(s.date)}</td><td>${badge(s.status)}</td></tr>
+  `).join("");
+ }catch(err){
+  console.warn("Could not load personal applications",err);
+  body.innerHTML="";
+  empty.style.display="block";
+  empty.textContent=currentLanguage==="ar"?"تعذر تحميل تقديماتك. حدّث الصفحة وحاول مرة أخرى.":"Could not load your applications. Refresh and try again.";
+ }
 }
 
-function renderAdmin(){
- const data=getData();
- document.getElementById("adminEmpty").style.display=data.length?"none":"block";
- document.getElementById("adminRows").innerHTML=data.map(s=>`
- <tr>
-  <td>${esc(s.player)}<br><small>${esc(s.discordUsername||"")}</small></td>
-  <td>${esc(s.application)}</td>
-  <td>${esc(s.date)}</td>
-  <td>${badge(s.status)}</td>
-  <td><div class="admin-actions">
-   <button class="view" onclick="viewApp(${s.id})">${t("view")}</button>
-   <button class="accept" onclick="review(${s.id},'ACCEPTED')">${t("accept")}</button>
-   <button class="reject" onclick="review(${s.id},'REJECTED')">${t("reject")}</button>
-  </div></td>
- </tr>`).join("");
+async function renderAdmin(){
+ const body=document.getElementById("adminRows");
+ const empty=document.getElementById("adminEmpty");
+ body.innerHTML="";
+ empty.style.display="block";
+ empty.textContent=currentLanguage==="ar"?"جارٍ تحميل التقديمات...":"Loading applications...";
+ try{
+  const result=await apiRequest("admin_list");
+  applicationsCache=result.applications||[];
+  empty.style.display=applicationsCache.length?"none":"block";
+  if(!applicationsCache.length)empty.textContent=t("noReceived");
+  body.innerHTML=applicationsCache.map(s=>`
+   <tr>
+    <td>${esc(s.player)}<br><small>${esc(s.discordUsername||"")}</small></td>
+    <td>${esc(s.application)}</td>
+    <td>${esc(s.date)}</td>
+    <td>${badge(s.status)}</td>
+    <td><div class="admin-actions">
+     <button class="view" onclick="viewApp('${esc(s.id)}')">${t("view")}</button>
+     <button class="accept" onclick="review('${esc(s.id)}','APPROVED')">${t("accept")}</button>
+     <button class="reject" onclick="review('${esc(s.id)}','REJECTED')">${t("reject")}</button>
+    </div></td>
+   </tr>`).join("");
+ }catch(err){
+  console.error("Could not load admin applications",err);
+  empty.style.display="block";
+  empty.textContent=currentLanguage==="ar"?"فشل تحميل لوحة الإدارة: "+err.message:"Admin access or loading failed: "+err.message;
+ }
 }
 
-function review(id,status){
- const data=getData();
- const item=data.find(s=>s.id===id);
- if(!item)return;
- item.status=status;
- saveData(data);
- renderAdmin();
+async function review(id,status){
+ try{
+  await apiRequest("review",{id,status});
+  await renderAdmin();
+ }catch(err){
+  alert((currentLanguage==="ar"?"تعذر تحديث حالة التقديم: ":"Could not update application: ")+err.message);
+ }
 }
 
 function viewApp(id){
- const s=getData().find(x=>x.id===id);
+ const s=applicationsCache.find(x=>String(x.id)===String(id));
  if(!s)return;
  document.getElementById("viewTitle").textContent=s.player+" — "+s.application;
  document.getElementById("viewContent").innerHTML=`
   <div class="field"><label>${t("discordUsername")}</label><p>${esc(s.discordUsername||"Unknown")}</p></div>
   <div class="field"><label>${t("discordId")}</label><p>${esc(s.discordId||"Unknown")}</p></div>
- `+s.answers.map((a,i)=>`
+ `+(Array.isArray(s.answers)?s.answers:[]).map((a,i)=>`
   <div class="field"><label>${i+1}. ${esc(a.question)}</label><p>${esc(a.answer)||t("noAnswer")}</p></div>
  `).join("");
  document.getElementById("viewOverlay").classList.add("show");
 }
 function closeView(){document.getElementById("viewOverlay").classList.remove("show")}
 
-function loginAdmin(){
- document.getElementById("password").value="";
- document.getElementById("loginError").textContent="";
- document.getElementById("loginOverlay").classList.add("show");
-}
-function hideLogin(){document.getElementById("loginOverlay").classList.remove("show")}
-function checkPassword(){
- if(document.getElementById("password").value.trim()===ADMIN_PASSWORD){
+async function loginAdmin(){
+ if(adminAuthenticated){page("admin");return}
+ try{
+  const result=await apiRequest("admin_list");
+  applicationsCache=result.applications||[];
   adminAuthenticated=true;
-  hideLogin();
   page("admin");
- }else{
-  document.getElementById("loginError").textContent=t("wrongPassword");
+ }catch(err){
+  alert(currentLanguage==="ar"?"ليس لديك صلاحية دخول لوحة الإدارة، أو تعذر الاتصال بالخادم. "+err.message:"You are not authorized to access Admin Room, or the server could not be reached. "+err.message);
  }
 }
 
 setLanguage(currentLanguage);
 renderCards();
-renderMine();
-initDiscordLogin();
+initDiscordLogin().then(()=>renderMine());
 </script>
 </body>
 </html>
